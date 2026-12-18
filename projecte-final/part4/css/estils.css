@@ -433,10 +433,12 @@ figcaption, /* Selecciona figcaption */
 } /* Final del bloc */
 
 /* Articles */
-.article { /* Selecciona .article */
-  max-width: 46rem; /* Amplada màxima */
-  padding-block: 2rem 2.5rem; /* Espai interior a dalt i a baix */
-  border-bottom: 1px solid var(--linia); /* Línia inferior */
+.articles { /* Selecciona .articles */
+  display: grid; /* Manera de col·locar l'element */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); /* Repartiment de les columnes */
+  gap: 3.5rem 2.5rem; /* Espai entre elements */
+  align-items: start; /* Alineació vertical */
+  margin-top: 1.5rem; /* Marge superior */
 } /* Final del bloc */
 .article img { /* Selecciona .article img */
   width: 100%; /* Amplada */

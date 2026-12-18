@@ -228,7 +228,7 @@ function mostraResum() { // Inici de la funció mostraResum
   afegeixAlResum("Edat", document.getElementById("edat").value); // Afegeix l'edat
   afegeixAlResum("Codi postal", document.getElementById("codi-postal").value); // Afegeix el codi postal
   afegeixAlResum("Correu", document.getElementById("correu").value.trim()); // Afegeix el correu
-  afegeixAlResum("Contrasenya", "Desada (no es mostra)"); // Confirma la contrasenya sense ensenyar-la
+  afegeixAlResum("Contrasenya", "Correcta (no es mostra)"); // Confirma la contrasenya sense ensenyar-la
   afegeixAlResum("Privacitat", "Acceptada"); // Confirma la privacitat
   resum.hidden = false; // Fa visible el resum
   resum.focus(); // Porta l'usuari fins al resum

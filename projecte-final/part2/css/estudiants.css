@@ -7,7 +7,7 @@
 } /* Final del bloc */
 
 /* Xifra o resposta principal */
-.xifra-gran { /* Selecciona .xifra-gran */
+.resultats .xifra-gran { /* Selecciona .resultats .xifra-gran */
   margin: 0; /* Treu l'espai de sobra del paràgraf */
   color: var(--color-primari-fosc); /* Color principal de la pàgina */
   font-size: 3.2rem; /* Molt gran perquè es vegi d'un cop d'ull */
