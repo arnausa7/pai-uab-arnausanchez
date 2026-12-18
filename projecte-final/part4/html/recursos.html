@@ -1,0 +1,93 @@
+<!DOCTYPE html> <!-- Indica que el document és HTML5 -->
+<html lang="ca"> <!-- Inici del document, en català -->
+<head> <!-- Inici: capçalera tècnica del document -->
+  <meta charset="UTF-8"> <!-- Permet accents i caràcters especials -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la pàgina a l'amplada de cada pantalla -->
+  <meta name="description" content="Preguntes freqüents per començar a observar el cel i enllaços recomanats."> <!-- Resum de la pàgina per als cercadors -->
+  <title>Preguntes i recursos · Univers a prop</title> <!-- Títol que surt a la pestanya -->
+  <link rel="stylesheet" href="../css/estils.css"> <!-- Connecta el full d'estils -->
+  <script src="../js/menu.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+  <script src="../js/recursos.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+</head> <!-- Final: capçalera tècnica del document -->
+<body> <!-- Inici: cos visible de la pàgina -->
+  <a class="salta" href="#contingut">Salta al contingut</a> <!-- Enllaç per saltar el menú amb el teclat -->
+  <header class="capcalera"> <!-- Inici: capçalera del web «capcalera» -->
+    <div class="amplada capcalera-fila"> <!-- Inici: contenidor «amplada capcalera-fila» -->
+      <a class="marca" href="../index.html">Univers a prop</a> <!-- Nom del web, que porta a l'inici -->
+      <button type="button" id="boto-menu" class="boto-menu" aria-expanded="false" aria-controls="menu">Menú</button> <!-- Botó que obre el menú al mòbil -->
+      <nav id="menu" class="menu" aria-label="Principal"> <!-- Inici: menú de navegació «menu» -->
+        <ul> <!-- Inici: llista -->
+          <li><a href="../index.html">Inici</a></li> <!-- Enllaç del menú -->
+          <li><a href="planetes.html">Sistema Solar</a></li> <!-- Enllaç del menú -->
+          <li><a href="cel-ciutat.html">El cel de la ciutat</a></li> <!-- Enllaç del menú -->
+          <li><a href="articles.html">Articles</a></li> <!-- Enllaç del menú -->
+          <li><a href="recursos.html" aria-current="page">Preguntes i recursos</a></li> <!-- Enllaç del menú (pàgina actual) -->
+        </ul> <!-- Final: llista -->
+      </nav> <!-- Final: menú de navegació -->
+    </div> <!-- Final: contenidor -->
+  </header> <!-- Final: capçalera del web -->
+
+  <main id="contingut"> <!-- Inici: contingut principal «contingut» -->
+    <div class="amplada seccio dues-columnes"> <!-- Inici: contenidor «amplada seccio dues-columnes» -->
+      <section> <!-- Inici: secció -->
+        <h1>Preguntes per començar</h1> <!-- Títol principal de la pàgina -->
+        <div class="preguntes"> <!-- Inici: contenidor «preguntes» -->
+          <div class="pregunta"> <!-- Inici: contenidor «pregunta» -->
+            <h3><button type="button" aria-expanded="false" aria-controls="resposta-1">Cal un telescopi per començar?</button></h3> <!-- Títol petit amb el botó que obre la resposta -->
+            <p id="resposta-1" hidden>No. A ull nu pots aprendre les constel·lacions i seguir els planetes. El segon pas són uns prismàtics, que són barats i fàcils de portar.</p> <!-- Resposta amagada fins que s'obre -->
+          </div> <!-- Final: contenidor -->
+          <div class="pregunta"> <!-- Inici: contenidor «pregunta» -->
+            <h3><button type="button" aria-expanded="false" aria-controls="resposta-2">Què es pot veure des de Barcelona?</button></h3> <!-- Títol petit amb el botó que obre la resposta -->
+            <p id="resposta-2" hidden>La Lluna, Venus, Mart, Júpiter, Saturn i les estrelles més brillants. Un terrat fosc o un parc gran ajuden, perquè eviten la llum directa dels fanals.</p> <!-- Resposta amagada fins que s'obre -->
+          </div> <!-- Final: contenidor -->
+          <div class="pregunta"> <!-- Inici: contenidor «pregunta» -->
+            <h3><button type="button" aria-expanded="false" aria-controls="resposta-3">Quant triga la vista a adaptar-se a la foscor?</button></h3> <!-- Títol petit amb el botó que obre la resposta -->
+            <p id="resposta-3" hidden>Entre 20 i 30 minuts. Si mires la pantalla del mòbil, has de tornar a començar. Una llum vermella molesta menys.</p> <!-- Resposta amagada fins que s'obre -->
+          </div> <!-- Final: contenidor -->
+          <div class="pregunta"> <!-- Inici: contenidor «pregunta» -->
+            <h3><button type="button" aria-expanded="false" aria-controls="resposta-4">On puc trobar un cel fosc a Catalunya?</button></h3> <!-- Títol petit amb el botó que obre la resposta -->
+            <p id="resposta-4" hidden>Al Montsec, reconegut per la Fundació Starlight des de 2013, i al Parc Nacional d'Aigüestortes i Estany de Sant Maurici, reconegut el 2018.</p> <!-- Resposta amagada fins que s'obre -->
+          </div> <!-- Final: contenidor -->
+          <div class="pregunta"> <!-- Inici: contenidor «pregunta» -->
+            <h3><button type="button" aria-expanded="false" aria-controls="resposta-5">Com puc reduir la contaminació lumínica a casa?</button></h3> <!-- Títol petit amb el botó que obre la resposta -->
+            <p id="resposta-5" hidden>Apaga els llums exteriors que no facis servir, enfoca'ls a terra i tria bombetes de to càlid. També pots avisar l'ajuntament si un fanal il·lumina cap al cel.</p> <!-- Resposta amagada fins que s'obre -->
+          </div> <!-- Final: contenidor -->
+        </div> <!-- Final: contenidor -->
+      </section> <!-- Final: secció -->
+
+      <section> <!-- Inici: secció -->
+        <h2>Recursos recomanats</h2> <!-- Títol de secció -->
+        <ul class="recursos"> <!-- Inici: llista «recursos» -->
+          <li> <!-- Inici: element de la llista -->
+            <a href="https://science.nasa.gov/solar-system/">NASA Science: el Sistema Solar</a> <!-- Enllaç extern recomanat -->
+            <p>Fitxes de cada planeta, en anglès.</p> <!-- Paràgraf de text -->
+          </li> <!-- Final: element de la llista -->
+          <li> <!-- Inici: element de la llista -->
+            <a href="https://images.nasa.gov/">Biblioteca d'imatges de la NASA</a> <!-- Enllaç extern recomanat -->
+            <p>D'aquí surten totes les fotografies d'aquesta web.</p> <!-- Paràgraf de text -->
+          </li> <!-- Final: element de la llista -->
+          <li> <!-- Inici: element de la llista -->
+            <a href="https://doi.org/10.1126/sciadv.1600377">Atles mundial de la brillantor del cel nocturn</a> <!-- Enllaç extern recomanat -->
+            <p>L'estudi de Falchi i altres (2016) sobre contaminació lumínica.</p> <!-- Paràgraf de text -->
+          </li> <!-- Final: element de la llista -->
+          <li> <!-- Inici: element de la llista -->
+            <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-11962">Llei 6/2001 de protecció del medi nocturn</a> <!-- Enllaç extern recomanat -->
+            <p>El text de la llei catalana.</p> <!-- Paràgraf de text -->
+          </li> <!-- Final: element de la llista -->
+          <li> <!-- Inici: element de la llista -->
+            <a href="https://stellarium-web.org/">Stellarium Web</a> <!-- Enllaç extern recomanat -->
+            <p>Mapa del cel en temps real al navegador.</p> <!-- Paràgraf de text -->
+          </li> <!-- Final: element de la llista -->
+        </ul> <!-- Final: llista -->
+      </section> <!-- Final: secció -->
+    </div> <!-- Final: contenidor -->
+  </main> <!-- Final: contingut principal -->
+
+  <footer class="peu"> <!-- Inici: peu de pàgina «peu» -->
+    <div class="amplada"> <!-- Inici: contenidor «amplada» -->
+      <p>Univers a prop. Projecte final de Programació d'Aplicacions a Internet, UAB, 2026–2027.</p> <!-- Paràgraf de text -->
+      <p>Arnau Sanchez Garcia i Manex Pascual Velez. Fotografies de la NASA.</p> <!-- Paràgraf de text -->
+    </div> <!-- Final: contenidor -->
+  </footer> <!-- Final: peu de pàgina -->
+</body> <!-- Final: cos visible de la pàgina -->
+</html> <!-- Final: document HTML -->

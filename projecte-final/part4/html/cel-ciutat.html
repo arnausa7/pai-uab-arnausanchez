@@ -1,0 +1,80 @@
+<!DOCTYPE html> <!-- Indica que el document és HTML5 -->
+<html lang="ca"> <!-- Inici del document, en català -->
+<head> <!-- Inici: capçalera tècnica del document -->
+  <meta charset="UTF-8"> <!-- Permet accents i caràcters especials -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la pàgina a l'amplada de cada pantalla -->
+  <meta name="description" content="Simulador de contaminació lumínica i mesures que pot aplicar una ciutat intel·ligent."> <!-- Resum de la pàgina per als cercadors -->
+  <title>El cel de la ciutat · Univers a prop</title> <!-- Títol que surt a la pestanya -->
+  <link rel="stylesheet" href="../css/estils.css"> <!-- Connecta el full d'estils -->
+  <script src="../js/menu.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+  <script src="../js/cel.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+</head> <!-- Final: capçalera tècnica del document -->
+<body> <!-- Inici: cos visible de la pàgina -->
+  <a class="salta" href="#contingut">Salta al contingut</a> <!-- Enllaç per saltar el menú amb el teclat -->
+  <header class="capcalera"> <!-- Inici: capçalera del web «capcalera» -->
+    <div class="amplada capcalera-fila"> <!-- Inici: contenidor «amplada capcalera-fila» -->
+      <a class="marca" href="../index.html">Univers a prop</a> <!-- Nom del web, que porta a l'inici -->
+      <button type="button" id="boto-menu" class="boto-menu" aria-expanded="false" aria-controls="menu">Menú</button> <!-- Botó que obre el menú al mòbil -->
+      <nav id="menu" class="menu" aria-label="Principal"> <!-- Inici: menú de navegació «menu» -->
+        <ul> <!-- Inici: llista -->
+          <li><a href="../index.html">Inici</a></li> <!-- Enllaç del menú -->
+          <li><a href="planetes.html">Sistema Solar</a></li> <!-- Enllaç del menú -->
+          <li><a href="cel-ciutat.html" aria-current="page">El cel de la ciutat</a></li> <!-- Enllaç del menú (pàgina actual) -->
+          <li><a href="articles.html">Articles</a></li> <!-- Enllaç del menú -->
+          <li><a href="recursos.html">Preguntes i recursos</a></li> <!-- Enllaç del menú -->
+        </ul> <!-- Final: llista -->
+      </nav> <!-- Final: menú de navegació -->
+    </div> <!-- Final: contenidor -->
+  </header> <!-- Final: capçalera del web -->
+
+  <main id="contingut"> <!-- Inici: contingut principal «contingut» -->
+    <div class="amplada seccio"> <!-- Inici: contenidor «amplada seccio» -->
+      <h1>Quantes estrelles apaga un fanal?</h1> <!-- Títol principal de la pàgina -->
+      <p class="entrada">Mou el control per passar d'un cel de muntanya al centre d'una gran ciutat. Els nou nivells segueixen l'escala de Bortle, que mesura la foscor del cel.</p> <!-- Text d'introducció -->
+
+      <section class="simulador" aria-label="Simulador de cel"> <!-- Inici: secció «simulador» -->
+        <div id="cel" class="cel" aria-hidden="true"> <!-- Dibuix del cel: cel.js hi posa les estrelles -->
+          <svg class="edificis" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice"> <!-- Silueta de la ciutat -->
+            <path d="M0 160V104H70V74H128V118H170V52H232V96H284V82H350V126H392V38H404V22H410V38H452V108H508V88H566V130H616V66H688V112H730V46H790V98H846V84H902V122H948V58H1014V104H1062V78H1126V116H1200V160Z"/> <!-- Contorn dels edificis -->
+          </svg> <!-- Final: dibuix vectorial -->
+        </div> <!-- Final: contenidor -->
+        <div class="simulador-control"> <!-- Inici: contenidor «simulador-control» -->
+          <label for="llum">Llum artificial: <output id="nivell" for="llum"></output></label> <!-- Etiqueta del camp «llum» -->
+          <input type="range" id="llum" min="1" max="9" step="1" value="8"> <!-- Control lliscant amb nou nivells (llum) -->
+          <p id="explicacio" class="explicacio" aria-live="polite"></p> <!-- Text que canvia amb cada nivell -->
+        </div> <!-- Final: contenidor -->
+      </section> <!-- Final: secció -->
+      <p class="nota">Dibuix orientatiu: 400 estrelles repartides a l'atzar amb una proporció de brillantors semblant a la real.</p> <!-- Nota aclaridora -->
+
+      <section class="text"> <!-- Inici: secció «text» -->
+        <h2>D'on surt aquesta claror</h2> <!-- Títol de secció -->
+        <p>Una part de la llum dels fanals, rètols i façanes s'escapa cap amunt. L'aire i la pols la dispersen i el cel es torna gris o ataronjat. D'això se'n diu contaminació lumínica.</p> <!-- Paràgraf de text -->
+        <p>No només afecta l'astronomia. També altera els animals nocturns, pot molestar el son i vol dir que es paga energia per il·luminar els núvols.</p> <!-- Paràgraf de text -->
+        <figure> <!-- Inici: figura amb peu de foto -->
+          <img src="../imatges/mediterrani.jpg" alt="La costa mediterrània de nit vista des de l'espai, amb les ciutats il·luminades." loading="lazy" width="1920" height="1280"> <!-- Imatge amb text alternatiu -->
+          <figcaption>La Mediterrània des de l'Estació Espacial Internacional, quan passava per sobre de Barcelona. NASA, 2024.</figcaption> <!-- Peu de foto amb l'origen de la imatge -->
+        </figure> <!-- Final: figura amb peu de foto -->
+        <h2>Què hi pot fer una ciutat intel·ligent</h2> <!-- Títol de secció -->
+        <dl class="mesures"> <!-- Inici: llista de termes i valors «mesures» -->
+          <dt>Apuntar a terra</dt> <!-- Nom de la mesura -->
+          <dd>Fanals apantallats que no enviïn llum per sobre de l'horitzó.</dd> <!-- Explicació de la mesura -->
+          <dt>Regular la intensitat</dt> <!-- Nom de la mesura -->
+          <dd>Sensors i control remot per abaixar la llum quan el carrer és buit.</dd> <!-- Explicació de la mesura -->
+          <dt>Triar tons càlids</dt> <!-- Nom de la mesura -->
+          <dd>La llum blavosa es dispersa més a l'atmosfera que la càlida.</dd> <!-- Explicació de la mesura -->
+          <dt>Mesurar el resultat</dt> <!-- Nom de la mesura -->
+          <dd>Sensors de brillantor del cel i dades obertes per saber si les mesures funcionen.</dd> <!-- Explicació de la mesura -->
+        </dl> <!-- Final: llista de termes i valors -->
+        <p>A Catalunya, la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-11962">Llei 6/2001</a> regula l'enllumenat exterior per protegir el medi nocturn.</p> <!-- Paràgraf de text -->
+      </section> <!-- Final: secció -->
+    </div> <!-- Final: contenidor -->
+  </main> <!-- Final: contingut principal -->
+
+  <footer class="peu"> <!-- Inici: peu de pàgina «peu» -->
+    <div class="amplada"> <!-- Inici: contenidor «amplada» -->
+      <p>Univers a prop. Projecte final de Programació d'Aplicacions a Internet, UAB, 2026–2027.</p> <!-- Paràgraf de text -->
+      <p>Arnau Sanchez Garcia i Manex Pascual Velez. Fotografies de la NASA.</p> <!-- Paràgraf de text -->
+    </div> <!-- Final: contenidor -->
+  </footer> <!-- Final: peu de pàgina -->
+</body> <!-- Final: cos visible de la pàgina -->
+</html> <!-- Final: document HTML -->

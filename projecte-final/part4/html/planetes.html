@@ -1,0 +1,61 @@
+<!DOCTYPE html> <!-- Indica que el document és HTML5 -->
+<html lang="ca"> <!-- Inici del document, en català -->
+<head> <!-- Inici: capçalera tècnica del document -->
+  <meta charset="UTF-8"> <!-- Permet accents i caràcters especials -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la pàgina a l'amplada de cada pantalla -->
+  <meta name="description" content="Els vuit planetes del Sistema Solar amb les dades principals i una calculadora de pes."> <!-- Resum de la pàgina per als cercadors -->
+  <title>Sistema Solar · Univers a prop</title> <!-- Títol que surt a la pestanya -->
+  <link rel="stylesheet" href="../css/estils.css"> <!-- Connecta el full d'estils -->
+  <script src="../js/menu.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+  <script src="../js/planetes.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+</head> <!-- Final: capçalera tècnica del document -->
+<body> <!-- Inici: cos visible de la pàgina -->
+  <a class="salta" href="#contingut">Salta al contingut</a> <!-- Enllaç per saltar el menú amb el teclat -->
+  <header class="capcalera"> <!-- Inici: capçalera del web «capcalera» -->
+    <div class="amplada capcalera-fila"> <!-- Inici: contenidor «amplada capcalera-fila» -->
+      <a class="marca" href="../index.html">Univers a prop</a> <!-- Nom del web, que porta a l'inici -->
+      <button type="button" id="boto-menu" class="boto-menu" aria-expanded="false" aria-controls="menu">Menú</button> <!-- Botó que obre el menú al mòbil -->
+      <nav id="menu" class="menu" aria-label="Principal"> <!-- Inici: menú de navegació «menu» -->
+        <ul> <!-- Inici: llista -->
+          <li><a href="../index.html">Inici</a></li> <!-- Enllaç del menú -->
+          <li><a href="planetes.html" aria-current="page">Sistema Solar</a></li> <!-- Enllaç del menú (pàgina actual) -->
+          <li><a href="cel-ciutat.html">El cel de la ciutat</a></li> <!-- Enllaç del menú -->
+          <li><a href="articles.html">Articles</a></li> <!-- Enllaç del menú -->
+          <li><a href="recursos.html">Preguntes i recursos</a></li> <!-- Enllaç del menú -->
+        </ul> <!-- Final: llista -->
+      </nav> <!-- Final: menú de navegació -->
+    </div> <!-- Final: contenidor -->
+  </header> <!-- Final: capçalera del web -->
+
+  <main id="contingut"> <!-- Inici: contingut principal «contingut» -->
+    <div class="amplada seccio"> <!-- Inici: contenidor «amplada seccio» -->
+      <h1>Vuit planetes i una bàscula</h1> <!-- Títol principal de la pàgina -->
+      <p class="entrada">Escriu quant peses i mira què marcaria una bàscula a cada planeta. La teva massa no canvia; canvia la gravetat.</p> <!-- Text d'introducció -->
+
+      <form id="calculadora" class="eines"> <!-- Inici: formulari «eines» -->
+        <div> <!-- Inici: contenidor -->
+          <label for="pes">El teu pes a la Terra (kg)</label> <!-- Etiqueta del camp «pes» -->
+          <input type="number" id="pes" min="1" max="300" step="1" value="60" aria-describedby="error-pes"> <!-- Camp numèric amb límits (pes) -->
+        </div> <!-- Final: contenidor -->
+        <fieldset> <!-- Inici: grup de controls -->
+          <legend>Quins planetes vols veure?</legend> <!-- Inici: títol del grup -->
+          <button type="button" class="filtre" data-tipus="tots" aria-pressed="true">Tots</button> <!-- Botó per filtrar -->
+          <button type="button" class="filtre" data-tipus="rocos" aria-pressed="false">Rocosos</button> <!-- Botó per filtrar -->
+          <button type="button" class="filtre" data-tipus="gegant" aria-pressed="false">Gegants</button> <!-- Botó per filtrar -->
+        </fieldset> <!-- Final: grup de controls -->
+        <p id="error-pes" class="error" role="status"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </form> <!-- Final: formulari -->
+
+      <ul id="llista-planetes" class="graella graella-planetes"></ul> <!-- Llista buida: planetes.js hi crea les vuit targetes -->
+      <p class="nota">Dades de la <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">taula planetària de la NASA</a>. Als planetes gegants no hi ha terra ferma: el càlcul és per al nivell dels núvols.</p> <!-- Nota aclaridora -->
+    </div> <!-- Final: contenidor -->
+  </main> <!-- Final: contingut principal -->
+
+  <footer class="peu"> <!-- Inici: peu de pàgina «peu» -->
+    <div class="amplada"> <!-- Inici: contenidor «amplada» -->
+      <p>Univers a prop. Projecte final de Programació d'Aplicacions a Internet, UAB, 2026–2027.</p> <!-- Paràgraf de text -->
+      <p>Arnau Sanchez Garcia i Manex Pascual Velez. Fotografies de la NASA.</p> <!-- Paràgraf de text -->
+    </div> <!-- Final: contenidor -->
+  </footer> <!-- Final: peu de pàgina -->
+</body> <!-- Final: cos visible de la pàgina -->
+</html> <!-- Final: document HTML -->

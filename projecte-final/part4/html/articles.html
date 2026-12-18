@@ -1,0 +1,127 @@
+<!DOCTYPE html> <!-- Indica que el document és HTML5 -->
+<html lang="ca"> <!-- Inici del document, en català -->
+<head> <!-- Inici: capçalera tècnica del document -->
+  <meta charset="UTF-8"> <!-- Permet accents i caràcters especials -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la pàgina a l'amplada de cada pantalla -->
+  <meta name="description" content="Articles curts sobre el Sistema Solar, el cel de la ciutat i l'univers profund."> <!-- Resum de la pàgina per als cercadors -->
+  <title>Articles · Univers a prop</title> <!-- Títol que surt a la pestanya -->
+  <link rel="stylesheet" href="../css/estils.css"> <!-- Connecta el full d'estils -->
+  <script src="../js/menu.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+  <script src="../js/articles.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+</head> <!-- Final: capçalera tècnica del document -->
+<body> <!-- Inici: cos visible de la pàgina -->
+  <a class="salta" href="#contingut">Salta al contingut</a> <!-- Enllaç per saltar el menú amb el teclat -->
+  <header class="capcalera"> <!-- Inici: capçalera del web «capcalera» -->
+    <div class="amplada capcalera-fila"> <!-- Inici: contenidor «amplada capcalera-fila» -->
+      <a class="marca" href="../index.html">Univers a prop</a> <!-- Nom del web, que porta a l'inici -->
+      <button type="button" id="boto-menu" class="boto-menu" aria-expanded="false" aria-controls="menu">Menú</button> <!-- Botó que obre el menú al mòbil -->
+      <nav id="menu" class="menu" aria-label="Principal"> <!-- Inici: menú de navegació «menu» -->
+        <ul> <!-- Inici: llista -->
+          <li><a href="../index.html">Inici</a></li> <!-- Enllaç del menú -->
+          <li><a href="planetes.html">Sistema Solar</a></li> <!-- Enllaç del menú -->
+          <li><a href="cel-ciutat.html">El cel de la ciutat</a></li> <!-- Enllaç del menú -->
+          <li><a href="articles.html" aria-current="page">Articles</a></li> <!-- Enllaç del menú (pàgina actual) -->
+          <li><a href="recursos.html">Preguntes i recursos</a></li> <!-- Enllaç del menú -->
+        </ul> <!-- Final: llista -->
+      </nav> <!-- Final: menú de navegació -->
+    </div> <!-- Final: contenidor -->
+  </header> <!-- Final: capçalera del web -->
+
+  <main id="contingut"> <!-- Inici: contingut principal «contingut» -->
+    <div class="amplada seccio"> <!-- Inici: contenidor «amplada seccio» -->
+      <h1>Articles</h1> <!-- Títol principal de la pàgina -->
+      <div class="filtres" role="group" aria-label="Filtra per categoria"> <!-- Inici: contenidor «filtres» -->
+        <button type="button" class="filtre" data-categoria="totes" aria-pressed="true">Totes</button> <!-- Botó per filtrar -->
+        <button type="button" class="filtre" data-categoria="sistema-solar" aria-pressed="false">Sistema Solar</button> <!-- Botó per filtrar -->
+        <button type="button" class="filtre" data-categoria="cel-ciutat" aria-pressed="false">Cel i ciutat</button> <!-- Botó per filtrar -->
+        <button type="button" class="filtre" data-categoria="univers-profund" aria-pressed="false">Univers profund</button> <!-- Botó per filtrar -->
+      </div> <!-- Final: contenidor -->
+      <p id="recompte" class="nota" role="status"></p> <!-- Nombre d'articles visibles, l'escriu articles.js -->
+
+      <div class="articles"> <!-- Inici: contenidor «articles» -->
+        <article class="article" id="via-lactia-barcelona" data-categoria="cel-ciutat"> <!-- Inici: article «article» -->
+          <img src="../imatges/mediterrani.jpg" alt="La costa mediterrània de nit vista des de l'espai, amb les ciutats il·luminades." loading="lazy" width="1280" height="760"> <!-- Imatge amb text alternatiu -->
+          <p class="credit">Foto: NASA, Estació Espacial Internacional (2024)</p> <!-- Autor de la fotografia -->
+          <span class="categoria">Cel i ciutat</span> <!-- Categoria de l'article -->
+          <h2>Per què no veiem la Via Làctia des de Barcelona</h2> <!-- Títol de secció -->
+          <p class="resum">La galàxia hi és cada nit. El que la tapa és la llum que els carrers envien cap amunt.</p> <!-- Resum de l'article -->
+          <button type="button" class="llegir" aria-expanded="false" aria-controls="text-via-lactia-barcelona">Llegir l'article</button> <!-- Botó que obre o tanca l'article -->
+          <div id="text-via-lactia-barcelona" class="article-text" hidden> <!-- Inici: contenidor «article-text» -->
+            <p>La Via Làctia és la nostra galàxia vista des de dins: una franja pàl·lida que creua el cel. Per veure-la no cal telescopi, però sí un cel fosc.</p> <!-- Paràgraf de text -->
+            <p>Quan un fanal il·lumina cap amunt o als costats, la llum topa amb l'aire i la pols i torna cap avall. El resultat és una cúpula brillant sobre la ciutat que amaga els objectes més febles.</p> <!-- Paràgraf de text -->
+            <p>L'atles mundial de la brillantor del cel, publicat el 2016, calcula que la Via Làctia queda amagada per a més d'un terç de la humanitat i per al 60 % dels europeus.</p> <!-- Paràgraf de text -->
+            <p>Des de Barcelona encara es veuen la Lluna, els planetes brillants i les estrelles principals. Per a la resta cal allunyar-se de la ciutat.</p> <!-- Paràgraf de text -->
+          </div> <!-- Final: contenidor -->
+        </article> <!-- Final: article -->
+
+        <article class="article" id="enllumenat-estrelles" data-categoria="cel-ciutat"> <!-- Inici: article «article» -->
+          <img src="../imatges/iberia.jpg" alt="La península Ibèrica de nit des de l'espai, amb Madrid i la costa molt il·luminades." loading="lazy" width="1280" height="760"> <!-- Imatge amb text alternatiu -->
+          <p class="credit">Foto: NASA, Estació Espacial Internacional (2011)</p> <!-- Autor de la fotografia -->
+          <span class="categoria">Cel i ciutat</span> <!-- Categoria de l'article -->
+          <h2>Un enllumenat que deixa veure les estrelles</h2> <!-- Títol de secció -->
+          <p class="resum">Enfocar la llum a terra, abaixar-la de matinada i triar tons càlids estalvia energia i recupera cel.</p> <!-- Resum de l'article -->
+          <button type="button" class="llegir" aria-expanded="false" aria-controls="text-enllumenat-estrelles">Llegir l'article</button> <!-- Botó que obre o tanca l'article -->
+          <div id="text-enllumenat-estrelles" class="article-text" hidden> <!-- Inici: contenidor «article-text» -->
+            <p>Una ciutat fosca no és una ciutat sense llum. És una ciutat que només il·lumina on cal, quan cal i amb la intensitat justa.</p> <!-- Paràgraf de text -->
+            <p>Hi ha tres mesures senzilles: fanals apantallats que no enviïn llum per sobre de l'horitzó, regulació de la intensitat quan hi ha poca gent al carrer i llum càlida, perquè la llum blavosa es dispersa més a l'atmosfera.</p> <!-- Paràgraf de text -->
+            <p>Els fanals connectats permeten fer-ho carrer per carrer. Sensors de presència i control remot ajusten la llum i avisen quan un punt falla.</p> <!-- Paràgraf de text -->
+            <p>Catalunya ho regula des de la Llei 6/2001, d'ordenació ambiental de l'enllumenament per a la protecció del medi nocturn.</p> <!-- Paràgraf de text -->
+          </div> <!-- Final: contenidor -->
+        </article> <!-- Final: article -->
+
+        <article class="article" id="saturn-anells" data-categoria="sistema-solar"> <!-- Inici: article «article» -->
+          <img src="../imatges/saturn.jpg" alt="Saturn amb els anells vistos gairebé de costat." loading="lazy" width="1280" height="760"> <!-- Imatge amb text alternatiu -->
+          <p class="credit">Foto: NASA/JPL/Space Science Institute, sonda Cassini (2008)</p> <!-- Autor de la fotografia -->
+          <span class="categoria">Sistema Solar</span> <!-- Categoria de l'article -->
+          <h2>Saturn i els seus anells de gel</h2> <!-- Títol de secció -->
+          <p class="resum">Són amplíssims i molt prims, i es poden veure amb un telescopi petit des d'un balcó.</p> <!-- Resum de l'article -->
+          <button type="button" class="llegir" aria-expanded="false" aria-controls="text-saturn-anells">Llegir l'article</button> <!-- Botó que obre o tanca l'article -->
+          <div id="text-saturn-anells" class="article-text" hidden> <!-- Inici: contenidor «article-text» -->
+            <p>Els anells de Saturn no són sòlids. Estan formats sobretot per trossos de gel d'aigua, des de grans de pols fins a blocs grans com una casa.</p> <!-- Paràgraf de text -->
+            <p>Els anells principals fan uns 280.000 quilòmetres de punta a punta, però a la major part el gruix és de només unes desenes de metres.</p> <!-- Paràgraf de text -->
+            <p>La sonda Cassini va estudiar el planeta entre 2004 i 2017. Va acabar la missió entrant a la seva atmosfera.</p> <!-- Paràgraf de text -->
+            <p>Saturn és prou brillant per veure's des de la ciutat. Amb un telescopi petit ja es distingeixen els anells.</p> <!-- Paràgraf de text -->
+          </div> <!-- Final: contenidor -->
+        </article> <!-- Final: article -->
+
+        <article class="article" id="lluna-principiants" data-categoria="sistema-solar"> <!-- Inici: article «article» -->
+          <img src="../imatges/lluna.jpg" alt="La Lluna plena, amb les taques fosques dels mars i els cràters clars." loading="lazy" width="1280" height="760"> <!-- Imatge amb text alternatiu -->
+          <p class="credit">Foto: NASA/JPL/USGS, sonda Galileo (1992)</p> <!-- Autor de la fotografia -->
+          <span class="categoria">Sistema Solar</span> <!-- Categoria de l'article -->
+          <h2>La Lluna, el millor primer objectiu</h2> <!-- Títol de secció -->
+          <p class="resum">No li afecta la llum de la ciutat i uns prismàtics ja n'ensenyen els cràters.</p> <!-- Resum de l'article -->
+          <button type="button" class="llegir" aria-expanded="false" aria-controls="text-lluna-principiants">Llegir l'article</button> <!-- Botó que obre o tanca l'article -->
+          <div id="text-lluna-principiants" class="article-text" hidden> <!-- Inici: contenidor «article-text» -->
+            <p>La Lluna és a uns 384.400 quilòmetres de mitjana i és l'objecte més fàcil d'observar des de qualsevol barri.</p> <!-- Paràgraf de text -->
+            <p>El millor moment no és la lluna plena. Al voltant del quart creixent la llum del Sol arriba de costat i les ombres fan ressaltar les muntanyes i els cràters.</p> <!-- Paràgraf de text -->
+            <p>Les taques fosques s'anomenen mars, però no tenen aigua: són planes de lava solidificada.</p> <!-- Paràgraf de text -->
+            <p>Per començar n'hi ha prou amb uns prismàtics de 7x50 o 10x50 i un lloc on recolzar els braços.</p> <!-- Paràgraf de text -->
+          </div> <!-- Final: contenidor -->
+        </article> <!-- Final: article -->
+
+        <article class="article" id="carina-webb" data-categoria="univers-profund"> <!-- Inici: article «article» -->
+          <img src="../imatges/carina.jpg" alt="Núvols de gas i pols ataronjats sobre un fons blau ple d'estrelles a la nebulosa de Carina." loading="lazy" width="1280" height="760"> <!-- Imatge amb text alternatiu -->
+          <p class="credit">Foto: NASA, ESA, CSA i STScI, telescopi James Webb (2022)</p> <!-- Autor de la fotografia -->
+          <span class="categoria">Univers profund</span> <!-- Categoria de l'article -->
+          <h2>Carina: on neixen les estrelles</h2> <!-- Títol de secció -->
+          <p class="resum">El telescopi James Webb va fotografiar en infraroig la vora d'una cavitat gegant de gas i pols.</p> <!-- Resum de l'article -->
+          <button type="button" class="llegir" aria-expanded="false" aria-controls="text-carina-webb">Llegir l'article</button> <!-- Botó que obre o tanca l'article -->
+          <div id="text-carina-webb" class="article-text" hidden> <!-- Inici: contenidor «article-text» -->
+            <p>Això que sembla una serralada és la vora d'una regió de formació estel·lar anomenada NGC 3324, a la nebulosa de Carina. És a uns 7.600 anys llum.</p> <!-- Paràgraf de text -->
+            <p>Els cims més alts fan uns 7 anys llum. Els ha esculpit la radiació d'estrelles joves i molt calentes que queden fora de la imatge, a la part de dalt.</p> <!-- Paràgraf de text -->
+            <p>El telescopi James Webb observa en infraroig, una llum que travessa millor la pols. Per això hi apareixen estrelles que abans quedaven amagades.</p> <!-- Paràgraf de text -->
+            <p>La imatge és una de les primeres que es van publicar del telescopi, el juliol de 2022.</p> <!-- Paràgraf de text -->
+          </div> <!-- Final: contenidor -->
+        </article> <!-- Final: article -->
+      </div> <!-- Final: contenidor -->
+    </div> <!-- Final: contenidor -->
+  </main> <!-- Final: contingut principal -->
+
+  <footer class="peu"> <!-- Inici: peu de pàgina «peu» -->
+    <div class="amplada"> <!-- Inici: contenidor «amplada» -->
+      <p>Univers a prop. Projecte final de Programació d'Aplicacions a Internet, UAB, 2026–2027.</p> <!-- Paràgraf de text -->
+      <p>Arnau Sanchez Garcia i Manex Pascual Velez. Fotografies de la NASA.</p> <!-- Paràgraf de text -->
+    </div> <!-- Final: contenidor -->
+  </footer> <!-- Final: peu de pàgina -->
+</body> <!-- Final: cos visible de la pàgina -->
+</html> <!-- Final: document HTML -->

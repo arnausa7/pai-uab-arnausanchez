@@ -1,0 +1,150 @@
+/* PART 1 · Estils del formulari */
+
+/* Base de tota la pàgina */
+* { /* Selecciona tots els elements */
+  box-sizing: border-box; /* Inclou vores i espai interior dins de la mida */
+} /* Final del bloc */
+body { /* Selecciona body */
+  margin: 0; /* Marge exterior */
+  background: #eef1f6; /* Color o degradat de fons */
+  color: #1b2440; /* Color del text */
+  font-family: system-ui, sans-serif; /* Tipus de lletra */
+  line-height: 1.5; /* Separació entre línies */
+} /* Final del bloc */
+.pagina { /* Selecciona .pagina */
+  max-width: 36rem; /* Amplada màxima */
+  margin: 0 auto; /* Marge exterior */
+  padding: 2.5rem 1.25rem; /* Espai interior */
+} /* Final del bloc */
+h1 { /* Selecciona h1 */
+  margin: 0 0 0.5rem; /* Marge exterior */
+  font-size: 2rem; /* Mida de la lletra */
+  line-height: 1.15; /* Separació entre línies */
+} /* Final del bloc */
+.introduccio { /* Selecciona .introduccio */
+  margin: 0 0 1.5rem; /* Marge exterior */
+  color: #4a5573; /* Color del text */
+} /* Final del bloc */
+
+/* Targetes del formulari i del resum */
+form, /* Selecciona form */
+.resum { /* Selecciona .resum */
+  padding: 1.5rem; /* Espai interior */
+  border-radius: 0.75rem; /* Cantonades arrodonides */
+  background: #ffffff; /* Color o degradat de fons */
+} /* Final del bloc */
+.camp { /* Selecciona .camp */
+  margin-bottom: 1.1rem; /* Marge inferior */
+} /* Final del bloc */
+label { /* Selecciona label */
+  display: block; /* Manera de col·locar l'element */
+  margin-bottom: 0.3rem; /* Marge inferior */
+  font-weight: 600; /* Gruix de la lletra */
+} /* Final del bloc */
+input[type="text"], /* Selecciona input[type="text"] */
+input[type="email"], /* Selecciona input[type="email"] */
+input[type="password"], /* Selecciona input[type="password"] */
+select { /* Selecciona select */
+  width: 100%; /* Amplada */
+  padding: 0.65rem 0.75rem; /* Espai interior */
+  border: 2px solid #8a94ad; /* Vora */
+  border-radius: 0.4rem; /* Cantonades arrodonides */
+  background: #ffffff; /* Color o degradat de fons */
+  color: inherit; /* Color del text */
+  font: inherit; /* Mateixa lletra que el text del voltant */
+} /* Final del bloc */
+
+/* Estats dels camps */
+input:focus-visible, /* Selecciona input:focus-visible */
+select:focus-visible, /* Selecciona select:focus-visible */
+button:focus-visible { /* Selecciona button:focus-visible */
+  outline: 3px solid #f2b25c; /* Contorn visible en navegar amb teclat */
+  outline-offset: 2px; /* Separa el contorn de l'element */
+} /* Final del bloc */
+.camp .correcte { /* Selecciona .camp .correcte */
+  border-color: #1d7a4c; /* Color de la vora */
+} /* Final del bloc */
+.camp .incorrecte { /* Selecciona .camp .incorrecte */
+  border-color: #b3261e; /* Color de la vora */
+} /* Final del bloc */
+input:disabled, /* Selecciona input:disabled */
+select:disabled { /* Selecciona select:disabled */
+  border-color: #cfd5e1; /* Color de la vora */
+  background: #f1f3f7; /* Color o degradat de fons */
+  cursor: not-allowed; /* Forma del cursor */
+} /* Final del bloc */
+.error { /* Selecciona .error */
+  min-height: 1.4em; /* Alçada mínima */
+  margin: 0.25rem 0 0; /* Marge exterior */
+  color: #b3261e; /* Color del text */
+  font-size: 0.92rem; /* Mida de la lletra */
+} /* Final del bloc */
+.ajuda { /* Selecciona .ajuda */
+  margin: 0.3rem 0 0; /* Marge exterior */
+  color: #4a5573; /* Color del text */
+  font-size: 0.92rem; /* Mida de la lletra */
+} /* Final del bloc */
+
+/* Contrasenya amb el botó de mostrar */
+.amb-boto { /* Selecciona .amb-boto */
+  display: flex; /* Manera de col·locar l'element */
+  gap: 0.5rem; /* Espai entre elements */
+} /* Final del bloc */
+.casella { /* Selecciona .casella */
+  display: flex; /* Manera de col·locar l'element */
+  gap: 0.6rem; /* Espai entre elements */
+  align-items: center; /* Alineació vertical */
+  font-weight: 400; /* Gruix de la lletra */
+} /* Final del bloc */
+.casella input { /* Selecciona .casella input */
+  width: 1.2rem; /* Amplada */
+  height: 1.2rem; /* Alçada */
+} /* Final del bloc */
+
+/* Botons */
+button { /* Selecciona button */
+  padding: 0.65rem 1.1rem; /* Espai interior */
+  border: 2px solid #22336b; /* Vora */
+  border-radius: 0.4rem; /* Cantonades arrodonides */
+  background: #ffffff; /* Color o degradat de fons */
+  color: #22336b; /* Color del text */
+  font: inherit; /* Mateixa lletra que el text del voltant */
+  font-weight: 600; /* Gruix de la lletra */
+  cursor: pointer; /* Forma del cursor */
+} /* Final del bloc */
+button:hover { /* Selecciona button:hover */
+  background: #e6eaf6; /* Color o degradat de fons */
+} /* Final del bloc */
+.boto-enviar { /* Selecciona .boto-enviar */
+  background: #22336b; /* Color o degradat de fons */
+  color: #ffffff; /* Color del text */
+} /* Final del bloc */
+.boto-enviar:hover { /* Selecciona .boto-enviar:hover */
+  background: #15224d; /* Color o degradat de fons */
+} /* Final del bloc */
+.accions { /* Selecciona .accions */
+  display: flex; /* Manera de col·locar l'element */
+  gap: 0.75rem; /* Espai entre elements */
+} /* Final del bloc */
+
+/* Resum final */
+.resum { /* Selecciona .resum */
+  margin-top: 1.5rem; /* Marge superior */
+  border: 2px solid #1d7a4c; /* Vora */
+} /* Final del bloc */
+.resum h2 { /* Selecciona .resum h2 */
+  margin-top: 0; /* Marge superior */
+} /* Final del bloc */
+.resum dl { /* Selecciona .resum dl */
+  display: grid; /* Manera de col·locar l'element */
+  grid-template-columns: auto 1fr; /* Repartiment de les columnes */
+  gap: 0.4rem 1.25rem; /* Espai entre elements */
+  margin: 0; /* Marge exterior */
+} /* Final del bloc */
+.resum dt { /* Selecciona .resum dt */
+  font-weight: 600; /* Gruix de la lletra */
+} /* Final del bloc */
+.resum dd { /* Selecciona .resum dd */
+  margin: 0; /* Marge exterior */
+  overflow-wrap: anywhere; /* Talla paraules massa llargues */
+} /* Final del bloc */

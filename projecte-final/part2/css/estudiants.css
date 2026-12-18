@@ -1,0 +1,86 @@
+/* PART 2 · Estils propis per presentar els resultats dels exercicis */
+
+/* Títol de cada resultat */
+.titol-resultat { /* Selecciona .titol-resultat */
+  margin: 1.5rem 0 0.25rem; /* Separa el títol del que té a sobre */
+  font-size: 1.2rem; /* Mida una mica més gran que el text */
+} /* Final del bloc */
+
+/* Xifra o resposta principal */
+.xifra-gran { /* Selecciona .xifra-gran */
+  margin: 0; /* Treu l'espai de sobra del paràgraf */
+  color: var(--color-primari-fosc); /* Color principal de la pàgina */
+  font-size: 3.2rem; /* Molt gran perquè es vegi d'un cop d'ull */
+  font-weight: 800; /* Lletra molt gruixuda */
+  line-height: 1.1; /* Línies juntes */
+} /* Final del bloc */
+
+/* Text petit d'aclariment */
+.nota { /* Selecciona .nota */
+  color: var(--color-text-secundari); /* Gris per donar-li menys pes */
+  font-size: 0.95rem; /* Lletra una mica més petita */
+} /* Final del bloc */
+
+/* Avís quan falta carregar el CSV */
+.avis { /* Selecciona .avis */
+  padding: 1rem; /* Espai interior */
+  border: 1px solid #d9a441; /* Vora de color ambre */
+  border-radius: 0.65rem; /* Cantonades arrodonides */
+  background: #fff6e0; /* Fons groc clar */
+} /* Final del bloc */
+
+/* Llista amb barres (dies i districtes) */
+.llista-barres { /* Selecciona .llista-barres */
+  margin: 1.25rem 0; /* Separació per sobre i per sota */
+  padding: 0; /* Treu el marge de les llistes */
+  list-style: none; /* Treu els punts */
+} /* Final del bloc */
+
+/* Cada fila de la llista */
+.fila-barra { /* Selecciona .fila-barra */
+  display: grid; /* Reparteix la fila en columnes */
+  grid-template-columns: 12rem 1fr 4rem; /* Nom, barra i total */
+  gap: 0.75rem; /* Espai entre columnes */
+  align-items: center; /* Centra verticalment */
+  padding: 0.45rem 0; /* Espai entre files */
+} /* Final del bloc */
+
+/* Carril gris de la barra */
+.barra { /* Selecciona .barra */
+  height: 0.8rem; /* Gruix de la barra */
+  border-radius: 0.4rem; /* Extrems arrodonits */
+  background: linear-gradient(var(--color-primari), var(--color-primari)) no-repeat #e6eef0; /* Color sobre el carril gris */
+  background-size: var(--mida) 100%; /* Amplada calculada des de JavaScript */
+} /* Final del bloc */
+
+/* Total de cada fila */
+.valor-barra { /* Selecciona .valor-barra */
+  text-align: right; /* Alinea els números a la dreta */
+  font-variant-numeric: tabular-nums; /* Totes les xifres ocupen el mateix */
+} /* Final del bloc */
+
+/* Fila amb el valor més alt */
+.destacat { /* Selecciona .destacat */
+  color: var(--color-primari-fosc); /* Text del color principal */
+  font-weight: 800; /* En negreta */
+} /* Final del bloc */
+
+/* Targeta de l'exercici 4 */
+.targeta-districte { /* Selecciona .targeta-districte */
+  margin-top: 1.25rem; /* La separa del selector */
+  padding: 0 1.25rem 0.5rem; /* Espai interior */
+  border: 1px solid var(--color-vora); /* Vora fina */
+  border-radius: 0.75rem; /* Cantonades arrodonides */
+  background: #f4fafa; /* Fons molt clar */
+} /* Final del bloc */
+
+/* Adaptació a mòbil */
+@media (max-width: 560px) { /* Només en pantalles estretes */
+  .fila-barra { /* Selecciona .fila-barra */
+    grid-template-columns: 1fr 4rem; /* Nom i total a la mateixa línia */
+  } /* Final del bloc */
+  .barra { /* Selecciona .barra */
+    grid-row: 2; /* La barra baixa a la segona línia */
+    grid-column: 1 / -1; /* I ocupa tota l'amplada */
+  } /* Final del bloc */
+} /* Final del bloc */

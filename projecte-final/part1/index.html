@@ -1,0 +1,88 @@
+<!DOCTYPE html> <!-- Indica que el document és HTML5 -->
+<html lang="ca"> <!-- Inici del document, en català -->
+<head> <!-- Inici: capçalera tècnica del document -->
+  <meta charset="UTF-8"> <!-- Permet accents i caràcters especials -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la pàgina a l'amplada de cada pantalla -->
+  <title>Part 1 · Formulari amb validacions</title> <!-- Títol que surt a la pestanya -->
+  <link rel="stylesheet" href="css/formulari.css"> <!-- Connecta el full d'estils -->
+  <script src="js/formulari.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+</head> <!-- Final: capçalera tècnica del document -->
+<body> <!-- Inici: cos visible de la pàgina -->
+  <main class="pagina"> <!-- Inici: contingut principal «pagina» -->
+    <h1>Inscripció a la nit d'observació</h1> <!-- Títol principal de la pàgina -->
+    <p class="introduccio">Omple els camps en ordre. Cada camp es desbloqueja quan l'anterior és correcte.</p> <!-- Instruccions -->
+
+    <form id="formulari" novalidate> <!-- Formulari; novalidate desactiva els avisos del navegador perquè valida el nostre JavaScript -->
+      <div class="camp"> <!-- Inici: contenidor «camp» -->
+        <label for="nom">Nom i cognoms</label> <!-- Etiqueta del camp «nom» -->
+        <input type="text" id="nom" autocomplete="name" aria-describedby="error-nom"> <!-- Camp de text (nom) -->
+        <p class="error" id="error-nom" aria-live="polite"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </div> <!-- Final: contenidor -->
+
+      <div class="camp"> <!-- Inici: contenidor «camp» -->
+        <label for="edat">Rang d'edats</label> <!-- Etiqueta del camp «edat» -->
+        <select id="edat" aria-describedby="error-edat"> <!-- Llista desplegable de rangs d'edat -->
+          <option value="">Selecciona una opció</option> <!-- Opció inicial, que no és vàlida -->
+          <option value="0–17">0–17</option> <!-- Opció de la llista -->
+          <option value="18–25">18–25</option> <!-- Opció de la llista -->
+          <option value="26–40">26–40</option> <!-- Opció de la llista -->
+          <option value="41–55">41–55</option> <!-- Opció de la llista -->
+          <option value="56–65">56–65</option> <!-- Opció de la llista -->
+          <option value="Més de 65">Més de 65</option> <!-- Opció de la llista -->
+        </select> <!-- Final: llista desplegable -->
+        <p class="error" id="error-edat" aria-live="polite"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </div> <!-- Final: contenidor -->
+
+      <div class="camp"> <!-- Inici: contenidor «camp» -->
+        <label for="codi-postal">Codi postal</label> <!-- Etiqueta del camp «codi-postal» -->
+        <input type="text" id="codi-postal" inputmode="numeric" autocomplete="postal-code" aria-describedby="error-codi-postal"> <!-- Camp de text (codi-postal) -->
+        <p class="error" id="error-codi-postal" aria-live="polite"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </div> <!-- Final: contenidor -->
+
+      <div class="camp"> <!-- Inici: contenidor «camp» -->
+        <label for="correu">Correu electrònic</label> <!-- Etiqueta del camp «correu» -->
+        <input type="email" id="correu" autocomplete="email" aria-describedby="error-correu"> <!-- Camp de text (correu) -->
+        <p class="error" id="error-correu" aria-live="polite"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </div> <!-- Final: contenidor -->
+
+      <div class="camp"> <!-- Inici: contenidor «camp» -->
+        <label for="contrasenya">Contrasenya</label> <!-- Etiqueta del camp «contrasenya» -->
+        <div class="amb-boto"> <!-- Inici: contenidor «amb-boto» -->
+          <input type="password" id="contrasenya" autocomplete="new-password" aria-describedby="ajuda-contrasenya error-contrasenya"> <!-- Camp que oculta el text (contrasenya) -->
+          <button type="button" class="mostrar" data-camp="contrasenya" aria-label="Mostrar la contrasenya">Mostrar</button> <!-- Botó que mostra o oculta la contrasenya -->
+        </div> <!-- Final: contenidor -->
+        <p class="ajuda" id="ajuda-contrasenya">Mínim 8 caràcters: una majúscula, una minúscula, dos dígits i un signe (! @ # $ % &amp; ?).</p> <!-- Requisits de la contrasenya -->
+        <p class="error" id="error-contrasenya" aria-live="polite"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </div> <!-- Final: contenidor -->
+
+      <div class="camp"> <!-- Inici: contenidor «camp» -->
+        <label for="confirmacio">Repeteix la contrasenya</label> <!-- Etiqueta del camp «confirmacio» -->
+        <div class="amb-boto"> <!-- Inici: contenidor «amb-boto» -->
+          <input type="password" id="confirmacio" autocomplete="new-password" aria-describedby="error-confirmacio"> <!-- Camp que oculta el text (confirmacio) -->
+          <button type="button" class="mostrar" data-camp="confirmacio" aria-label="Mostrar la confirmació">Mostrar</button> <!-- Botó que mostra o oculta la contrasenya -->
+        </div> <!-- Final: contenidor -->
+        <p class="error" id="error-confirmacio" aria-live="polite"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </div> <!-- Final: contenidor -->
+
+      <div class="camp"> <!-- Inici: contenidor «camp» -->
+        <label class="casella" for="privacitat"> <!-- Etiqueta del camp «privacitat» -->
+          <input type="checkbox" id="privacitat" aria-describedby="error-privacitat"> <!-- Casella per marcar (privacitat) -->
+          Accepto la política de privacitat <!-- Text que acompanya la casella -->
+        </label> <!-- Final: etiqueta -->
+        <p class="error" id="error-privacitat" aria-live="polite"></p> <!-- Lloc on JavaScript escriu l'error del camp -->
+      </div> <!-- Final: contenidor -->
+
+      <div class="accions"> <!-- Inici: contenidor «accions» -->
+        <button type="submit" class="boto-enviar">Enviar</button> <!-- Botó que envia el formulari -->
+        <button type="reset" class="boto-esborrar">Esborrar</button> <!-- Botó que esborra el formulari -->
+      </div> <!-- Final: contenidor -->
+    </form> <!-- Final: formulari -->
+
+    <section id="resum" class="resum" tabindex="-1" hidden> <!-- Zona del resum, amagada fins que tot és correcte -->
+      <h2>Inscripció rebuda</h2> <!-- Títol de secció -->
+      <p>Aquestes són les dades que has introduït:</p> <!-- Paràgraf de text -->
+      <dl id="dades-resum"></dl> <!-- Llista que omple JavaScript; no inclou mai la contrasenya -->
+    </section> <!-- Final: secció -->
+  </main> <!-- Final: contingut principal -->
+</body> <!-- Final: cos visible de la pàgina -->
+</html> <!-- Final: document HTML -->

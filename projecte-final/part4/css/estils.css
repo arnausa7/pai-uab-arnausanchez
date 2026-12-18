@@ -1,0 +1,563 @@
+/* PART 4 · Estils de la web Univers a prop */
+
+/* Tipografies desades a la carpeta fonts */
+@font-face { /* Declara una tipografia */
+  font-family: "Familjen Grotesk"; /* Tipus de lletra */
+  src: url("../fonts/familjen-grotesk.woff2") format("woff2"); /* Fitxer de la tipografia */
+  font-weight: 400 700; /* Gruix de la lletra */
+  font-display: swap; /* Mostra el text mentre es carrega la lletra */
+} /* Final del bloc */
+@font-face { /* Declara una tipografia */
+  font-family: "Source Sans 3"; /* Tipus de lletra */
+  src: url("../fonts/source-sans-3.woff2") format("woff2"); /* Fitxer de la tipografia */
+  font-weight: 200 900; /* Gruix de la lletra */
+  font-display: swap; /* Mostra el text mentre es carrega la lletra */
+} /* Final del bloc */
+
+/* Colors i mides que es reutilitzen a tota la web */
+:root { /* Selecciona :root */
+  --nit: #0d1326; /* Fons general, blau de nit */
+  --nit-clara: #18213c; /* Fons de les caixes */
+  --linia: #35416a; /* Línies de separació */
+  --text: #eef1fa; /* Text principal */
+  --text-suau: #b9c2dc; /* Text secundari */
+  --fanal: #f5b556; /* Color d'accent, com la llum d'un fanal */
+  --titols: "Familjen Grotesk", sans-serif; /* Lletra dels títols */
+  --cos: "Source Sans 3", sans-serif; /* Lletra del text */
+} /* Final del bloc */
+
+/* Base */
+* { /* Selecciona tots els elements */
+  box-sizing: border-box; /* Inclou vores i espai interior dins de la mida */
+} /* Final del bloc */
+html { /* Selecciona html */
+  scroll-behavior: smooth; /* Tipus de desplaçament de la pàgina */
+  scroll-padding-top: 1.5rem; /* Deixa aire en saltar a un article */
+} /* Final del bloc */
+body { /* Selecciona body */
+  margin: 0; /* Marge exterior */
+  background: var(--nit); /* Color o degradat de fons */
+  color: var(--text); /* Color del text */
+  font-family: var(--cos); /* Tipus de lletra */
+  font-size: 1.125rem; /* Mida de la lletra */
+  line-height: 1.6; /* Separació entre línies */
+} /* Final del bloc */
+h1, /* Selecciona h1 */
+h2, /* Selecciona h2 */
+h3 { /* Selecciona h3 */
+  margin: 0 0 0.75rem; /* Marge exterior */
+  font-family: var(--titols); /* Tipus de lletra */
+  line-height: 1.12; /* Separació entre línies */
+  text-wrap: balance; /* Equilibra les línies dels títols */
+} /* Final del bloc */
+h1 { /* Selecciona h1 */
+  font-size: clamp(2.3rem, 6vw, 4rem); /* Mida de la lletra */
+  letter-spacing: -0.02em; /* Separació entre lletres */
+} /* Final del bloc */
+h2 { /* Selecciona h2 */
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem); /* Mida de la lletra */
+} /* Final del bloc */
+h3 { /* Selecciona h3 */
+  font-size: 1.35rem; /* Mida de la lletra */
+} /* Final del bloc */
+p { /* Selecciona p */
+  margin: 0 0 1rem; /* Marge exterior */
+} /* Final del bloc */
+a { /* Selecciona a */
+  color: var(--fanal); /* Color del text */
+  text-underline-offset: 0.2em; /* Separa el subratllat del text */
+} /* Final del bloc */
+img { /* Selecciona img */
+  display: block; /* Manera de col·locar l'element */
+  max-width: 100%; /* Amplada màxima */
+  height: auto; /* Alçada */
+} /* Final del bloc */
+[hidden] { /* Selecciona [hidden] */
+  display: none !important; /* Manera de col·locar l'element */
+} /* Final del bloc */
+:focus-visible { /* Selecciona :focus-visible */
+  outline: 3px solid var(--fanal); /* Contorn visible en navegar amb teclat */
+  outline-offset: 3px; /* Separa el contorn de l'element */
+} /* Final del bloc */
+.amplada { /* Selecciona .amplada */
+  width: min(100% - 2.5rem, 72rem); /* Amplada */
+  margin-inline: auto; /* Centra el bloc horitzontalment */
+} /* Final del bloc */
+.seccio { /* Selecciona .seccio */
+  padding-block: clamp(2.5rem, 7vw, 5rem); /* Espai interior a dalt i a baix */
+} /* Final del bloc */
+.entrada { /* Selecciona .entrada */
+  max-width: 42rem; /* Amplada màxima */
+  color: var(--text-suau); /* Color del text */
+  font-size: 1.25rem; /* Mida de la lletra */
+} /* Final del bloc */
+.nota { /* Selecciona .nota */
+  color: var(--text-suau); /* Color del text */
+  font-size: 1rem; /* Mida de la lletra */
+} /* Final del bloc */
+.salta { /* Selecciona .salta */
+  position: absolute; /* Sistema de posició */
+  left: -999px; /* Distància a l'esquerra */
+} /* Final del bloc */
+.salta:focus { /* Selecciona .salta:focus */
+  left: 1rem; /* Distància a l'esquerra */
+  top: 1rem; /* Distància a dalt */
+  z-index: 10; /* Ordre de les capes */
+  padding: 0.5rem 1rem; /* Espai interior */
+  background: var(--fanal); /* Color o degradat de fons */
+  color: var(--nit); /* Color del text */
+} /* Final del bloc */
+
+/* Capçalera i menú */
+.capcalera { /* Selecciona .capcalera */
+  border-bottom: 1px solid var(--linia); /* Línia inferior */
+} /* Final del bloc */
+.capcalera-fila { /* Selecciona .capcalera-fila */
+  display: flex; /* Manera de col·locar l'element */
+  flex-wrap: wrap; /* Permet passar a la línia següent */
+  justify-content: space-between; /* Repartiment horitzontal */
+  align-items: center; /* Alineació vertical */
+  gap: 0.5rem 2rem; /* Espai entre elements */
+  padding-block: 0.9rem; /* Espai interior a dalt i a baix */
+} /* Final del bloc */
+.marca { /* Selecciona .marca */
+  color: var(--text); /* Color del text */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: 1.4rem; /* Mida de la lletra */
+  font-weight: 700; /* Gruix de la lletra */
+  text-decoration: none; /* Subratllat del text */
+} /* Final del bloc */
+.menu ul { /* Selecciona .menu ul */
+  display: flex; /* Manera de col·locar l'element */
+  flex-wrap: wrap; /* Permet passar a la línia següent */
+  gap: 0.25rem 1.5rem; /* Espai entre elements */
+  margin: 0; /* Marge exterior */
+  padding: 0; /* Espai interior */
+  list-style: none; /* Treu els punts de la llista */
+} /* Final del bloc */
+.menu a { /* Selecciona .menu a */
+  display: block; /* Manera de col·locar l'element */
+  padding: 0.4rem 0; /* Espai interior */
+  color: var(--text); /* Color del text */
+  text-decoration: none; /* Subratllat del text */
+} /* Final del bloc */
+.menu a:hover, /* Selecciona .menu a:hover */
+.menu a[aria-current="page"] { /* Selecciona .menu a[aria-current="page"] */
+  color: var(--fanal); /* Color del text */
+} /* Final del bloc */
+.menu a[aria-current="page"] { /* Selecciona .menu a[aria-current="page"] */
+  box-shadow: 0 2px 0 var(--fanal); /* Línia sota l'enllaç actiu */
+} /* Final del bloc */
+.boto-menu { /* Selecciona .boto-menu */
+  display: none; /* Manera de col·locar l'element */
+} /* Final del bloc */
+
+/* Portada */
+.portada { /* Selecciona .portada */
+  position: relative; /* Sistema de posició */
+  display: grid; /* Manera de col·locar l'element */
+  align-items: end; /* Alineació vertical */
+  min-height: min(38rem, 80vh); /* Alçada mínima */
+  overflow: hidden; /* Amaga el que surt de la caixa */
+} /* Final del bloc */
+.portada-foto { /* Selecciona .portada-foto */
+  position: absolute; /* Sistema de posició */
+  inset: 0; /* S'enganxa als quatre costats */
+  width: 100%; /* Amplada */
+  height: 100%; /* Alçada */
+  object-fit: cover; /* Com s'ajusta la imatge a la caixa */
+  object-position: 60% 30%; /* Part de la imatge que es prioritza */
+} /* Final del bloc */
+.portada-text { /* Selecciona .portada-text */
+  position: relative; /* Sistema de posició */
+  padding-block: 12rem 3rem; /* Espai interior a dalt i a baix */
+} /* Final del bloc */
+.portada::after { /* Selecciona .portada::after */
+  content: ""; /* Contingut afegit des de CSS */
+  position: absolute; /* Sistema de posició */
+  inset: 0; /* S'enganxa als quatre costats */
+  background: linear-gradient(to top, var(--nit) 5%, transparent 75%); /* Color o degradat de fons */
+} /* Final del bloc */
+.portada-text { /* Selecciona .portada-text */
+  z-index: 1; /* Ordre de les capes */
+} /* Final del bloc */
+.portada h1 { /* Selecciona .portada h1 */
+  max-width: 13ch; /* Amplada màxima */
+} /* Final del bloc */
+.portada p { /* Selecciona .portada p */
+  max-width: 34rem; /* Amplada màxima */
+  font-size: 1.25rem; /* Mida de la lletra */
+} /* Final del bloc */
+.boto { /* Selecciona .boto */
+  display: inline-block; /* Manera de col·locar l'element */
+  padding: 0.7rem 1.3rem; /* Espai interior */
+  border-radius: 0.4rem; /* Cantonades arrodonides */
+  background: var(--fanal); /* Color o degradat de fons */
+  color: var(--nit); /* Color del text */
+  font-weight: 700; /* Gruix de la lletra */
+  text-decoration: none; /* Subratllat del text */
+} /* Final del bloc */
+.boto:hover { /* Selecciona .boto:hover */
+  background: #ffcb7d; /* Color o degradat de fons */
+} /* Final del bloc */
+
+/* Dada destacada de la portada */
+.dades { /* Selecciona .dades */
+  display: grid; /* Manera de col·locar l'element */
+  grid-template-columns: 1.5fr 1fr; /* Repartiment de les columnes */
+  gap: 2rem 4rem; /* Espai entre elements */
+  align-items: center; /* Alineació vertical */
+} /* Final del bloc */
+.xifra { /* Selecciona .xifra */
+  margin: 0; /* Marge exterior */
+  color: var(--text-suau); /* Color del text */
+} /* Final del bloc */
+.xifra strong { /* Selecciona .xifra strong */
+  display: block; /* Manera de col·locar l'element */
+  color: var(--fanal); /* Color del text */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: clamp(4rem, 10vw, 7rem); /* Mida de la lletra */
+  line-height: 1; /* Separació entre línies */
+} /* Final del bloc */
+
+/* Graella de targetes */
+.graella { /* Selecciona .graella */
+  display: grid; /* Manera de col·locar l'element */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); /* Repartiment de les columnes */
+  gap: 2rem 1.5rem; /* Espai entre elements */
+  margin: 1.5rem 0; /* Marge exterior */
+  padding: 0; /* Espai interior */
+  list-style: none; /* Treu els punts de la llista */
+} /* Final del bloc */
+.targeta { /* Selecciona .targeta */
+  display: block; /* Manera de col·locar l'element */
+  color: var(--text); /* Color del text */
+  text-decoration: none; /* Subratllat del text */
+} /* Final del bloc */
+.targeta img { /* Selecciona .targeta img */
+  width: 100%; /* Amplada */
+  aspect-ratio: 3 / 2; /* Proporció entre amplada i alçada */
+  margin-bottom: 0.9rem; /* Marge inferior */
+  border-radius: 0.5rem; /* Cantonades arrodonides */
+  background: #000000; /* Color o degradat de fons */
+  object-fit: cover; /* Com s'ajusta la imatge a la caixa */
+} /* Final del bloc */
+.targeta:hover h3 { /* Selecciona .targeta:hover h3 */
+  color: var(--fanal); /* Color del text */
+} /* Final del bloc */
+.targeta p { /* Selecciona .targeta p */
+  color: var(--text-suau); /* Color del text */
+} /* Final del bloc */
+.categoria { /* Selecciona .categoria */
+  color: var(--fanal); /* Color del text */
+  font-size: 1rem; /* Mida de la lletra */
+  font-weight: 600; /* Gruix de la lletra */
+} /* Final del bloc */
+
+/* Pàgina dels planetes */
+.eines { /* Selecciona .eines */
+  display: flex; /* Manera de col·locar l'element */
+  flex-wrap: wrap; /* Permet passar a la línia següent */
+  gap: 1rem 3rem; /* Espai entre elements */
+  align-items: end; /* Alineació vertical */
+  margin-block: 2rem; /* Marge a dalt i a baix */
+} /* Final del bloc */
+.eines label, /* Selecciona .eines label */
+.eines legend { /* Selecciona .eines legend */
+  display: block; /* Manera de col·locar l'element */
+  margin-bottom: 0.4rem; /* Marge inferior */
+  padding: 0; /* Espai interior */
+  font-weight: 600; /* Gruix de la lletra */
+} /* Final del bloc */
+.eines input { /* Selecciona .eines input */
+  width: 8rem; /* Amplada */
+  padding: 0.5rem 0.75rem; /* Espai interior */
+  border: 2px solid var(--text-suau); /* Vora */
+  border-radius: 0.4rem; /* Cantonades arrodonides */
+  background: var(--nit-clara); /* Color o degradat de fons */
+  color: var(--text); /* Color del text */
+  font: inherit; /* Mateixa lletra que el text del voltant */
+} /* Final del bloc */
+.eines fieldset { /* Selecciona .eines fieldset */
+  margin: 0; /* Marge exterior */
+  padding: 0; /* Espai interior */
+  border: 0; /* Vora */
+} /* Final del bloc */
+.filtre { /* Selecciona .filtre */
+  margin: 0 0.35rem 0.35rem 0; /* Marge exterior */
+  padding: 0.5rem 1rem; /* Espai interior */
+  border: 2px solid var(--linia); /* Vora */
+  border-radius: 0.4rem; /* Cantonades arrodonides */
+  background: transparent; /* Color o degradat de fons */
+  color: var(--text); /* Color del text */
+  font: inherit; /* Mateixa lletra que el text del voltant */
+  cursor: pointer; /* Forma del cursor */
+} /* Final del bloc */
+.filtre:hover { /* Selecciona .filtre:hover */
+  border-color: var(--fanal); /* Color de la vora */
+} /* Final del bloc */
+.filtre[aria-pressed="true"] { /* Selecciona .filtre[aria-pressed="true"] */
+  border-color: var(--fanal); /* Color de la vora */
+  background: var(--fanal); /* Color o degradat de fons */
+  color: var(--nit); /* Color del text */
+  font-weight: 600; /* Gruix de la lletra */
+} /* Final del bloc */
+.error { /* Selecciona .error */
+  flex-basis: 100%; /* Ocupa tota la fila */
+  margin: 0; /* Marge exterior */
+  color: #ffb4a8; /* Color del text */
+} /* Final del bloc */
+.graella-planetes { /* Selecciona .graella-planetes */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); /* Repartiment de les columnes */
+} /* Final del bloc */
+.planeta { /* Selecciona .planeta */
+  overflow: hidden; /* Amaga el que surt de la caixa */
+  border-radius: 0.5rem; /* Cantonades arrodonides */
+  background: #000000; /* Color o degradat de fons */
+} /* Final del bloc */
+.planeta img { /* Selecciona .planeta img */
+  width: 100%; /* Amplada */
+  aspect-ratio: 1; /* Proporció entre amplada i alçada */
+  padding: 1rem; /* Espai interior */
+  object-fit: contain; /* Com s'ajusta la imatge a la caixa */
+} /* Final del bloc */
+.planeta-text { /* Selecciona .planeta-text */
+  height: 100%; /* Alçada */
+  padding: 1.1rem; /* Espai interior */
+  background: var(--nit-clara); /* Color o degradat de fons */
+} /* Final del bloc */
+.pes-planeta { /* Selecciona .pes-planeta */
+  color: var(--fanal); /* Color del text */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: 1.9rem; /* Mida de la lletra */
+  font-weight: 700; /* Gruix de la lletra */
+  line-height: 1.1; /* Separació entre línies */
+} /* Final del bloc */
+.planeta dl { /* Selecciona .planeta dl */
+  display: grid; /* Manera de col·locar l'element */
+  grid-template-columns: auto 1fr; /* Repartiment de les columnes */
+  gap: 0.15rem 1rem; /* Espai entre elements */
+  margin: 0; /* Marge exterior */
+  font-size: 1rem; /* Mida de la lletra */
+} /* Final del bloc */
+.planeta dt { /* Selecciona .planeta dt */
+  color: var(--text-suau); /* Color del text */
+} /* Final del bloc */
+.planeta dd { /* Selecciona .planeta dd */
+  margin: 0; /* Marge exterior */
+  text-align: right; /* Alineació del text */
+} /* Final del bloc */
+
+/* Simulador de cel */
+.simulador { /* Selecciona .simulador */
+  overflow: hidden; /* Amaga el que surt de la caixa */
+  margin-block: 2rem 1rem; /* Marge a dalt i a baix */
+  border-radius: 0.5rem; /* Cantonades arrodonides */
+  background: var(--nit-clara); /* Color o degradat de fons */
+} /* Final del bloc */
+.cel { /* Selecciona .cel */
+  --claror: 0; /* De 0 (fosc) a 1 (ciutat); el canvia cel.js */
+  position: relative; /* Sistema de posició */
+  height: clamp(17rem, 45vw, 27rem); /* Alçada */
+  overflow: hidden; /* Amaga el que surt de la caixa */
+  background: #03050d; /* Color o degradat de fons */
+} /* Final del bloc */
+.cel::before { /* Selecciona .cel::before */
+  content: ""; /* Contingut afegit des de CSS */
+  position: absolute; /* Sistema de posició */
+  inset: 0; /* S'enganxa als quatre costats */
+  background: linear-gradient(to top, #c98a45, #6b5a5c 45%, #3b3f55); /* Color o degradat de fons */
+  opacity: calc(var(--claror) * 0.85); /* Transparència */
+  transition: opacity 0.4s; /* Canvi suau entre estats */
+} /* Final del bloc */
+.estrella { /* Selecciona .estrella */
+  position: absolute; /* Sistema de posició */
+  border-radius: 50%; /* Cantonades arrodonides */
+  background: #ffffff; /* Color o degradat de fons */
+  transition: opacity 0.4s; /* Canvi suau entre estats */
+} /* Final del bloc */
+.estrella.apagada { /* Selecciona .estrella.apagada */
+  opacity: 0; /* Transparència */
+} /* Final del bloc */
+.edificis { /* Selecciona .edificis */
+  position: absolute; /* Sistema de posició */
+  bottom: 0; /* Distància a baix */
+  width: 100%; /* Amplada */
+  height: 30%; /* Alçada */
+  fill: #05070f; /* Color del dibuix */
+} /* Final del bloc */
+.simulador-control { /* Selecciona .simulador-control */
+  padding: 1.25rem; /* Espai interior */
+} /* Final del bloc */
+.simulador-control label { /* Selecciona .simulador-control label */
+  font-weight: 600; /* Gruix de la lletra */
+} /* Final del bloc */
+.simulador-control input { /* Selecciona .simulador-control input */
+  width: 100%; /* Amplada */
+  margin-block: 1rem; /* Marge a dalt i a baix */
+  accent-color: var(--fanal); /* Color del control lliscant */
+} /* Final del bloc */
+.explicacio { /* Selecciona .explicacio */
+  min-height: 3.2em; /* Alçada mínima */
+  margin: 0; /* Marge exterior */
+} /* Final del bloc */
+
+/* Textos llargs */
+.text { /* Selecciona .text */
+  max-width: 42rem; /* Amplada màxima */
+  margin-top: 3rem; /* Marge superior */
+} /* Final del bloc */
+.text h2 { /* Selecciona .text h2 */
+  margin-top: 2.5rem; /* Marge superior */
+} /* Final del bloc */
+figure { /* Selecciona figure */
+  margin: 2rem 0; /* Marge exterior */
+} /* Final del bloc */
+figure img { /* Selecciona figure img */
+  border-radius: 0.5rem; /* Cantonades arrodonides */
+} /* Final del bloc */
+figcaption, /* Selecciona figcaption */
+.credit { /* Selecciona .credit */
+  margin-top: 0.5rem; /* Marge superior */
+  color: var(--text-suau); /* Color del text */
+  font-size: 0.95rem; /* Mida de la lletra */
+} /* Final del bloc */
+.mesures dt { /* Selecciona .mesures dt */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: 1.25rem; /* Mida de la lletra */
+  font-weight: 700; /* Gruix de la lletra */
+} /* Final del bloc */
+.mesures dd { /* Selecciona .mesures dd */
+  margin: 0 0 1.1rem; /* Marge exterior */
+  color: var(--text-suau); /* Color del text */
+} /* Final del bloc */
+
+/* Articles */
+.article { /* Selecciona .article */
+  max-width: 46rem; /* Amplada màxima */
+  padding-block: 2rem 2.5rem; /* Espai interior a dalt i a baix */
+  border-bottom: 1px solid var(--linia); /* Línia inferior */
+} /* Final del bloc */
+.article img { /* Selecciona .article img */
+  width: 100%; /* Amplada */
+  aspect-ratio: 16 / 9; /* Proporció entre amplada i alçada */
+  border-radius: 0.5rem; /* Cantonades arrodonides */
+  background: #000000; /* Color o degradat de fons */
+  object-fit: cover; /* Com s'ajusta la imatge a la caixa */
+} /* Final del bloc */
+.resum { /* Selecciona .resum */
+  font-size: 1.25rem; /* Mida de la lletra */
+} /* Final del bloc */
+.llegir { /* Selecciona .llegir */
+  padding: 0.5rem 1rem; /* Espai interior */
+  border: 2px solid var(--fanal); /* Vora */
+  border-radius: 0.4rem; /* Cantonades arrodonides */
+  background: transparent; /* Color o degradat de fons */
+  color: var(--fanal); /* Color del text */
+  font: inherit; /* Mateixa lletra que el text del voltant */
+  font-weight: 600; /* Gruix de la lletra */
+  cursor: pointer; /* Forma del cursor */
+} /* Final del bloc */
+.llegir:hover { /* Selecciona .llegir:hover */
+  background: var(--fanal); /* Color o degradat de fons */
+  color: var(--nit); /* Color del text */
+} /* Final del bloc */
+.article-text { /* Selecciona .article-text */
+  margin-top: 1.25rem; /* Marge superior */
+} /* Final del bloc */
+
+/* Preguntes i recursos */
+.dues-columnes { /* Selecciona .dues-columnes */
+  display: grid; /* Manera de col·locar l'element */
+  grid-template-columns: 1.5fr 1fr; /* Repartiment de les columnes */
+  gap: 3rem 4rem; /* Espai entre elements */
+} /* Final del bloc */
+.pregunta { /* Selecciona .pregunta */
+  border-bottom: 1px solid var(--linia); /* Línia inferior */
+} /* Final del bloc */
+.pregunta h3 { /* Selecciona .pregunta h3 */
+  margin: 0; /* Marge exterior */
+} /* Final del bloc */
+.pregunta button { /* Selecciona .pregunta button */
+  display: flex; /* Manera de col·locar l'element */
+  justify-content: space-between; /* Repartiment horitzontal */
+  gap: 1rem; /* Espai entre elements */
+  width: 100%; /* Amplada */
+  padding: 1rem 0; /* Espai interior */
+  border: 0; /* Vora */
+  background: transparent; /* Color o degradat de fons */
+  color: var(--text); /* Color del text */
+  font: inherit; /* Mateixa lletra que el text del voltant */
+  text-align: left; /* Alineació del text */
+  cursor: pointer; /* Forma del cursor */
+} /* Final del bloc */
+.pregunta button::after { /* Selecciona .pregunta button::after */
+  content: "+"; /* Contingut afegit des de CSS */
+  color: var(--fanal); /* Color del text */
+} /* Final del bloc */
+.pregunta button[aria-expanded="true"]::after { /* Selecciona .pregunta button[aria-expanded="true"]::after */
+  content: "−"; /* Contingut afegit des de CSS */
+} /* Final del bloc */
+.pregunta p { /* Selecciona .pregunta p */
+  color: var(--text-suau); /* Color del text */
+} /* Final del bloc */
+.recursos { /* Selecciona .recursos */
+  margin: 0; /* Marge exterior */
+  padding: 0; /* Espai interior */
+  list-style: none; /* Treu els punts de la llista */
+} /* Final del bloc */
+.recursos p { /* Selecciona .recursos p */
+  color: var(--text-suau); /* Color del text */
+} /* Final del bloc */
+
+/* Peu de pàgina */
+.peu { /* Selecciona .peu */
+  padding-block: 2rem; /* Espai interior a dalt i a baix */
+  border-top: 1px solid var(--linia); /* Línia superior */
+  color: var(--text-suau); /* Color del text */
+  font-size: 1rem; /* Mida de la lletra */
+} /* Final del bloc */
+.peu p { /* Selecciona .peu p */
+  margin: 0; /* Marge exterior */
+} /* Final del bloc */
+
+/* Adaptació a pantalles petites */
+@media (max-width: 800px) { /* Només en pantalles estretes */
+  .boto-menu { /* Selecciona .boto-menu */
+    display: block; /* Manera de col·locar l'element */
+    padding: 0.4rem 0.9rem; /* Espai interior */
+    border: 2px solid var(--linia); /* Vora */
+    border-radius: 0.4rem; /* Cantonades arrodonides */
+    background: transparent; /* Color o degradat de fons */
+    color: var(--text); /* Color del text */
+    font: inherit; /* Mateixa lletra que el text del voltant */
+  } /* Final del bloc */
+  .menu { /* Selecciona .menu */
+    display: none; /* Manera de col·locar l'element */
+    flex-basis: 100%; /* Ocupa tota la fila */
+  } /* Final del bloc */
+  .menu.obert { /* Selecciona .menu.obert */
+    display: block; /* Manera de col·locar l'element */
+  } /* Final del bloc */
+  .menu ul { /* Selecciona .menu ul */
+    flex-direction: column; /* Col·loca els elements en columna */
+  } /* Final del bloc */
+  .menu a[aria-current="page"] { /* Selecciona .menu a[aria-current="page"] */
+    box-shadow: none; /* Línia sota l'enllaç actiu */
+  } /* Final del bloc */
+  .dades, /* Selecciona .dades */
+  .dues-columnes { /* Selecciona .dues-columnes */
+    grid-template-columns: 1fr; /* Repartiment de les columnes */
+  } /* Final del bloc */
+} /* Final del bloc */
+
+/* Menys moviment per a qui ho demana al seu sistema */
+@media (prefers-reduced-motion: reduce) { /* Només si l'usuari demana menys moviment */
+  html { /* Selecciona html */
+    scroll-behavior: auto; /* Tipus de desplaçament de la pàgina */
+  } /* Final del bloc */
+  .estrella, /* Selecciona .estrella */
+  .cel::before { /* Selecciona .cel::before */
+    transition: none; /* Canvi suau entre estats */
+  } /* Final del bloc */
+} /* Final del bloc */
