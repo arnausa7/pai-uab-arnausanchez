@@ -1,86 +1,320 @@
-/* PART 2 · Estils propis per presentar els resultats dels exercicis */
+/* PART 2 · Estil propi: colors vius, vores gruixudes i moviment en obrir cada resultat */
 
-/* Títol de cada resultat */
+/* Tipografia dels títols i de les xifres */
+@font-face { /* Declara una tipografia */
+  font-family: "Unbounded"; /* Tipus de lletra */
+  src: url("../fonts/unbounded.woff2") format("woff2"); /* Fitxer de la tipografia */
+  font-weight: 200 900; /* Gruix de la lletra */
+  font-display: swap; /* Mostra el text mentre es carrega la lletra */
+} /* Final del bloc */
+
+/* Colors de la pàgina; substitueixen els del full style.css */
+:root { /* Selecciona :root */
+  --color-fons: #ffe94a; /* Groc de fons */
+  --color-superficie: #ffffff; /* Blanc dels panells */
+  --color-text: #1a0b3b; /* Tinta violeta gairebé negra */
+  --color-text-secundari: #4a3b70; /* Violeta gris per a textos secundaris */
+  --color-primari: #6a2bff; /* Violeta elèctric */
+  --color-primari-fosc: #4a12d6; /* Violeta fosc per als enllaços */
+  --color-accent: #ff3d8b; /* Rosa per al focus del teclat */
+  --color-vora: #1a0b3b; /* Vores de color tinta */
+  --ombra: 8px 8px 0 #1a0b3b; /* Ombra dura, sense difuminar */
+  --radi: 1.5rem; /* Cantonades molt rodones */
+  --rosa: #ff5c9e; /* Color de l'exercici 1 */
+  --cel: #3cc4ff; /* Color de l'exercici 2 */
+  --menta: #2ee6a6; /* Color de l'exercici 3 */
+  --taronja: #ff9a3d; /* Color de l'exercici 4 */
+  --titols: "Unbounded", "Arial Black", Arial, sans-serif; /* Lletra dels títols */
+} /* Final del bloc */
+
+/* Capçalera */
+.capcalera { /* Selecciona .capcalera */
+  border-bottom: 4px solid var(--color-text); /* Línia inferior */
+  background: radial-gradient(circle at 88% 20%, var(--rosa) 0 9rem, transparent 9.1rem), radial-gradient(circle at 72% 105%, var(--cel) 0 7rem, transparent 7.1rem), var(--color-primari); /* Color o degradat de fons */
+} /* Final del bloc */
+h1 { /* Selecciona h1 */
+  max-width: 17ch; /* Amplada màxima */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: clamp(1.8rem, 4.6vw, 3.4rem); /* Mida de la lletra */
+  font-weight: 900; /* Gruix de la lletra */
+} /* Final del bloc */
+h2 { /* Selecciona h2 */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: 1.2rem; /* Mida de la lletra */
+  font-weight: 800; /* Gruix de la lletra */
+} /* Final del bloc */
+.etiqueta { /* Selecciona .etiqueta */
+  color: #ffe94a; /* Color del text */
+} /* Final del bloc */
+.introduccio { /* Selecciona .introduccio */
+  max-width: 34rem; /* Amplada màxima */
+  color: #ffffff; /* Color del text */
+} /* Final del bloc */
+
+/* Panells amb vora gruixuda i ombra dura */
+.panell { /* Selecciona .panell */
+  border: 4px solid var(--color-text); /* Vora */
+} /* Final del bloc */
+.numero { /* Selecciona .numero */
+  padding: 0.3rem 0.7rem; /* Espai interior */
+  border-radius: 999px; /* Cantonades arrodonides */
+  background: var(--color-text); /* Color o degradat de fons */
+  color: #ffe94a; /* Color del text */
+  font-family: var(--titols); /* Tipus de lletra */
+} /* Final del bloc */
+.resultats-capcalera .numero { /* Selecciona .resultats-capcalera .numero */
+  display: inline-block; /* Manera de col·locar l'element */
+  margin-bottom: 0.5rem; /* Marge inferior */
+} /* Final del bloc */
+
+/* Càrrega del fitxer */
+.selector-fitxer { /* Selecciona .selector-fitxer */
+  border: 3px dashed var(--color-text); /* Vora */
+  background: var(--menta); /* Color o degradat de fons */
+  color: var(--color-text); /* Color del text */
+} /* Final del bloc */
+.selector-fitxer span { /* Selecciona .selector-fitxer span */
+  color: var(--color-text); /* Color del text */
+} /* Final del bloc */
+#file-input { /* Selecciona #file-input */
+  border: 3px solid var(--color-text); /* Vora */
+} /* Final del bloc */
+#file-input::file-selector-button { /* Selecciona #file-input::file-selector-button */
+  background: var(--color-primari); /* Color o degradat de fons */
+} /* Final del bloc */
+.indicador-any { /* Selecciona .indicador-any */
+  border: 3px solid var(--color-text); /* Vora */
+  background: var(--rosa); /* Color o degradat de fons */
+  color: var(--color-text); /* Color del text */
+} /* Final del bloc */
+.indicador-any span { /* Selecciona .indicador-any span */
+  color: var(--color-text); /* Color del text */
+} /* Final del bloc */
+.indicador-any output { /* Selecciona .indicador-any output */
+  font-family: var(--titols); /* Tipus de lletra */
+} /* Final del bloc */
+
+/* Menú: cada exercici és un botó de color */
+.llista-exercicis { /* Selecciona .llista-exercicis */
+  display: grid; /* Manera de col·locar l'element */
+  gap: 1rem; /* Espai entre elements */
+} /* Final del bloc */
+.llista-exercicis li, /* Selecciona .llista-exercicis li */
+.llista-exercicis li:last-child { /* Selecciona .llista-exercicis li:last-child */
+  border: 0; /* Vora */
+} /* Final del bloc */
+.llista-exercicis a { /* Selecciona .llista-exercicis a */
+  padding: 0.9rem 1.1rem; /* Espai interior */
+  border: 3px solid var(--color-text); /* Vora */
+  border-radius: 1rem; /* Cantonades arrodonides */
+  background: var(--to); /* Color o degradat de fons */
+  box-shadow: 5px 5px 0 var(--color-text); /* Ombra dura */
+  transition: transform 0.15s, box-shadow 0.15s; /* Canvi suau entre estats */
+} /* Final del bloc */
+.llista-exercicis span, /* Selecciona .llista-exercicis span */
+.llista-exercicis a:hover { /* Selecciona .llista-exercicis a:hover */
+  color: var(--color-text); /* Color del text */
+} /* Final del bloc */
+.llista-exercicis a:hover { /* Selecciona .llista-exercicis a:hover */
+  transform: translate(-2px, -2px); /* Desplaça, gira o canvia la mida */
+  box-shadow: 7px 7px 0 var(--color-text); /* Ombra dura */
+} /* Final del bloc */
+.llista-exercicis a:active, /* Selecciona .llista-exercicis a:active */
+.llista-exercicis a[aria-current="true"] { /* Selecciona .llista-exercicis a[aria-current="true"] */
+  transform: translate(5px, 5px); /* Desplaça, gira o canvia la mida */
+  box-shadow: 0 0 0 var(--color-text); /* Ombra dura */
+} /* Final del bloc */
+#exer01 { /* Selecciona #exer01 */
+  --to: var(--rosa); /* Botó rosa */
+} /* Final del bloc */
+#exer02 { /* Selecciona #exer02 */
+  --to: var(--cel); /* Botó blau */
+} /* Final del bloc */
+#exer03 { /* Selecciona #exer03 */
+  --to: var(--menta); /* Botó verd */
+} /* Final del bloc */
+#exer04 { /* Selecciona #exer04 */
+  --to: var(--taronja); /* Botó taronja */
+} /* Final del bloc */
+
+/* Resultats */
+.resultats-capcalera { /* Selecciona .resultats-capcalera */
+  border-bottom-width: 4px; /* Gruix de la línia inferior */
+} /* Final del bloc */
+.estat-inicial { /* Selecciona .estat-inicial */
+  border: 2px solid var(--color-text); /* Vora */
+  background: #ffe94a; /* Color o degradat de fons */
+  color: var(--color-text); /* Color del text */
+} /* Final del bloc */
 .titol-resultat { /* Selecciona .titol-resultat */
-  margin: 1.5rem 0 0.25rem; /* Separa el títol del que té a sobre */
-  font-size: 1.2rem; /* Mida una mica més gran que el text */
+  margin: 0 0 1rem; /* Marge exterior */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: 1.15rem; /* Mida de la lletra */
+  line-height: 1.3; /* Separació entre línies */
 } /* Final del bloc */
-
-/* Xifra o resposta principal */
 .resultats .xifra-gran { /* Selecciona .resultats .xifra-gran */
-  margin: 0; /* Treu l'espai de sobra del paràgraf */
-  color: var(--color-primari-fosc); /* Color principal de la pàgina */
-  font-size: 3.2rem; /* Molt gran perquè es vegi d'un cop d'ull */
-  font-weight: 800; /* Lletra molt gruixuda */
-  line-height: 1.1; /* Línies juntes */
-} /* Final del bloc */
-
-/* Text petit d'aclariment */
-.nota { /* Selecciona .nota */
-  color: var(--color-text-secundari); /* Gris per donar-li menys pes */
-  font-size: 0.95rem; /* Lletra una mica més petita */
-} /* Final del bloc */
-
-/* Avís quan falta carregar el CSV */
-.avis { /* Selecciona .avis */
-  padding: 1rem; /* Espai interior */
-  border: 1px solid #d9a441; /* Vora de color ambre */
-  border-radius: 0.65rem; /* Cantonades arrodonides */
-  background: #fff6e0; /* Fons groc clar */
-} /* Final del bloc */
-
-/* Llista amb barres (dies i districtes) */
-.llista-barres { /* Selecciona .llista-barres */
-  margin: 1.25rem 0; /* Separació per sobre i per sota */
-  padding: 0; /* Treu el marge de les llistes */
-  list-style: none; /* Treu els punts */
-} /* Final del bloc */
-
-/* Cada fila de la llista */
-.fila-barra { /* Selecciona .fila-barra */
-  display: grid; /* Reparteix la fila en columnes */
-  grid-template-columns: 12rem 1fr 4rem; /* Nom, barra i total */
-  gap: 0.75rem; /* Espai entre columnes */
-  align-items: center; /* Centra verticalment */
-  padding: 0.45rem 0; /* Espai entre files */
-} /* Final del bloc */
-
-/* Carril gris de la barra */
-.barra { /* Selecciona .barra */
-  height: 0.8rem; /* Gruix de la barra */
-  border-radius: 0.4rem; /* Extrems arrodonits */
-  background: linear-gradient(var(--color-primari), var(--color-primari)) no-repeat #e6eef0; /* Color sobre el carril gris */
-  background-size: var(--mida) 100%; /* Amplada calculada des de JavaScript */
-} /* Final del bloc */
-
-/* Total de cada fila */
-.valor-barra { /* Selecciona .valor-barra */
-  text-align: right; /* Alinea els números a la dreta */
+  width: fit-content; /* Amplada */
+  max-width: 100%; /* Amplada màxima */
+  margin: 0 0 1rem; /* Marge exterior */
+  padding: 0.9rem 1.6rem 1.1rem; /* Espai interior */
+  border: 4px solid var(--color-text); /* Vora */
+  border-radius: 1.5rem; /* Cantonades arrodonides */
+  background: var(--rosa); /* Color o degradat de fons */
+  box-shadow: 7px 7px 0 var(--color-text); /* Ombra dura */
+  color: var(--color-text); /* Color del text */
+  font-family: var(--titols); /* Tipus de lletra */
+  font-size: clamp(2.3rem, 7vw, 4.6rem); /* Mida de la lletra */
+  font-weight: 900; /* Gruix de la lletra */
   font-variant-numeric: tabular-nums; /* Totes les xifres ocupen el mateix */
+  line-height: 1.1; /* Separació entre línies */
+  animation: salta 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both; /* Animació en aparèixer */
+} /* Final del bloc */
+.resultats[data-exercici="2"] .xifra-gran { /* Selecciona .resultats[data-exercici="2"] .xifra-gran */
+  background: var(--cel); /* Color o degradat de fons */
+} /* Final del bloc */
+.resultats[data-exercici="4"] .xifra-gran { /* Selecciona .resultats[data-exercici="4"] .xifra-gran */
+  background: var(--taronja); /* Color o degradat de fons */
+} /* Final del bloc */
+.nota { /* Selecciona .nota */
+  color: var(--color-text-secundari); /* Color del text */
+} /* Final del bloc */
+.avis { /* Selecciona .avis */
+  padding: 1rem 1.25rem; /* Espai interior */
+  border: 3px solid var(--color-text); /* Vora */
+  border-radius: 1rem; /* Cantonades arrodonides */
+  background: #ffe94a; /* Color o degradat de fons */
+  font-weight: 700; /* Gruix de la lletra */
+} /* Final del bloc */
+.nomes-lectors { /* Selecciona .nomes-lectors */
+  position: absolute; /* Sistema de posició */
+  width: 1px; /* Amplada */
+  height: 1px; /* Alçada */
+  overflow: hidden; /* Amaga el que surt de la caixa */
+  clip-path: inset(50%); /* Retalla l'element perquè no es vegi */
 } /* Final del bloc */
 
-/* Fila amb el valor més alt */
+/* Barres de dies i districtes */
+.llista-barres { /* Selecciona .llista-barres */
+  margin: 1.5rem 0; /* Marge exterior */
+  padding: 0; /* Espai interior */
+  list-style: none; /* Treu els punts de la llista */
+} /* Final del bloc */
+.fila-barra { /* Selecciona .fila-barra */
+  display: grid; /* Manera de col·locar l'element */
+  grid-template-columns: 11rem 1fr 4.5rem; /* Repartiment de les columnes */
+  gap: 0.9rem; /* Espai entre elements */
+  align-items: center; /* Alineació vertical */
+  padding: 0.35rem 0; /* Espai interior */
+  font-weight: 700; /* Gruix de la lletra */
+} /* Final del bloc */
+.barra { /* Selecciona .barra */
+  position: relative; /* Sistema de posició */
+  height: 1.7rem; /* Alçada */
+  overflow: hidden; /* Amaga el que surt de la caixa */
+  border: 3px solid var(--color-text); /* Vora */
+  border-radius: 999px; /* Cantonades arrodonides */
+  background: #f1ecff; /* Color o degradat de fons */
+} /* Final del bloc */
+.barra::before { /* Selecciona .barra::before */
+  content: ""; /* Contingut afegit des de CSS */
+  position: absolute; /* Sistema de posició */
+  inset: 0 auto 0 0; /* S'enganxa als quatre costats */
+  width: var(--mida); /* Amplada */
+  background: var(--to); /* Color o degradat de fons */
+  animation: omple 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; /* Animació en aparèixer */
+} /* Final del bloc */
+.fila-barra:nth-child(4n + 1) { /* Selecciona .fila-barra:nth-child(4n + 1) */
+  --to: var(--rosa); /* Files 1, 5 i 9 */
+} /* Final del bloc */
+.fila-barra:nth-child(4n + 2) { /* Selecciona .fila-barra:nth-child(4n + 2) */
+  --to: var(--cel); /* Files 2, 6 i 10 */
+} /* Final del bloc */
+.fila-barra:nth-child(4n + 3) { /* Selecciona .fila-barra:nth-child(4n + 3) */
+  --to: var(--menta); /* Files 3, 7 i 11 */
+} /* Final del bloc */
+.fila-barra:nth-child(4n) { /* Selecciona .fila-barra:nth-child(4n) */
+  --to: var(--taronja); /* Files 4 i 8 */
+} /* Final del bloc */
+.valor-barra { /* Selecciona .valor-barra */
+  font-variant-numeric: tabular-nums; /* Totes les xifres ocupen el mateix */
+  text-align: right; /* Alineació del text */
+} /* Final del bloc */
 .destacat { /* Selecciona .destacat */
-  color: var(--color-primari-fosc); /* Text del color principal */
-  font-weight: 800; /* En negreta */
+  margin-inline: -0.8rem; /* Centra el bloc horitzontalment */
+  padding: 0.6rem 0.8rem; /* Espai interior */
+  border-radius: 1rem; /* Cantonades arrodonides */
+  background: #ffe94a; /* Color o degradat de fons */
+  font-weight: 900; /* Gruix de la lletra */
 } /* Final del bloc */
 
-/* Targeta de l'exercici 4 */
+/* Exercici 4: selector i targeta */
+.resultats select { /* Selecciona .resultats select */
+  border: 3px solid var(--color-text); /* Vora */
+  border-radius: 1rem; /* Cantonades arrodonides */
+  box-shadow: 4px 4px 0 var(--color-text); /* Ombra dura */
+  font-weight: 700; /* Gruix de la lletra */
+} /* Final del bloc */
 .targeta-districte { /* Selecciona .targeta-districte */
-  margin-top: 1.25rem; /* La separa del selector */
-  padding: 0 1.25rem 0.5rem; /* Espai interior */
-  border: 1px solid var(--color-vora); /* Vora fina */
-  border-radius: 0.75rem; /* Cantonades arrodonides */
-  background: #f4fafa; /* Fons molt clar */
+  margin-top: 1.75rem; /* Marge superior */
+} /* Final del bloc */
+
+/* Peu de pàgina */
+footer a { /* Selecciona footer a */
+  color: #ffe94a; /* Color del text */
+} /* Final del bloc */
+
+/* Animacions */
+@keyframes salta { /* Declara una animació */
+  from { /* Estat inicial de l'animació */
+    opacity: 0; /* Transparència */
+    transform: scale(0.6) rotate(-4deg); /* Desplaça, gira o canvia la mida */
+  } /* Final del bloc */
+} /* Final del bloc */
+@keyframes omple { /* Declara una animació */
+  from { /* Estat inicial de l'animació */
+    width: 0; /* Amplada */
+  } /* Final del bloc */
+} /* Final del bloc */
+
+/* Els controls de càrrega ocupen tota l'amplada */
+.controls-carrega { /* Selecciona .controls-carrega */
+  min-width: 0; /* Permet que s'estrenyi en pantalles petites */
+} /* Final del bloc */
+.selector-fitxer, /* Selecciona .selector-fitxer */
+#file-input, /* Selecciona #file-input */
+.indicador-any { /* Selecciona .indicador-any */
+  grid-column: 1 / -1; /* Columnes que ocupa */
+  min-width: 0; /* Permet que s'estrenyi en pantalles petites */
+} /* Final del bloc */
+.missatge-estat { /* Selecciona .missatge-estat */
+  overflow-wrap: anywhere; /* Talla paraules massa llargues */
+} /* Final del bloc */
+
+/* Pantalles mitjanes: sense cercles darrere del text */
+@media (max-width: 860px) { /* Només en pantalles estretes */
+  .capcalera { /* Selecciona .capcalera */
+    background: var(--color-primari); /* Color o degradat de fons */
+  } /* Final del bloc */
 } /* Final del bloc */
 
 /* Adaptació a mòbil */
 @media (max-width: 560px) { /* Només en pantalles estretes */
   .fila-barra { /* Selecciona .fila-barra */
-    grid-template-columns: 1fr 4rem; /* Nom i total a la mateixa línia */
+    grid-template-columns: 1fr 4.5rem; /* Repartiment de les columnes */
   } /* Final del bloc */
   .barra { /* Selecciona .barra */
-    grid-row: 2; /* La barra baixa a la segona línia */
-    grid-column: 1 / -1; /* I ocupa tota l'amplada */
+    grid-row: 2; /* Fila de la graella */
+    grid-column: 1 / -1; /* Columnes que ocupa */
+  } /* Final del bloc */
+} /* Final del bloc */
+
+/* Sense moviment per a qui ho demana al seu sistema */
+@media (prefers-reduced-motion: reduce) { /* Només si l'usuari demana menys moviment */
+  .resultats .xifra-gran, /* Selecciona .resultats .xifra-gran */
+  .barra::before { /* Selecciona .barra::before */
+    animation: none; /* Animació en aparèixer */
+  } /* Final del bloc */
+  .llista-exercicis a { /* Selecciona .llista-exercicis a */
+    transition: none; /* Canvi suau entre estats */
   } /* Final del bloc */
 } /* Final del bloc */

@@ -5,9 +5,10 @@
 */
 
 // Retorna la zona de resultats buida, a punt per escriure-hi
-function preparaResultats() { // Inici de la funció preparaResultats
+function preparaResultats(exercici) { // Inici de la funció preparaResultats
   const zona = document.getElementById("resultats"); // Busca la zona de resultats de la pàgina
   zona.replaceChildren(); // Esborra el resultat de l'exercici anterior
+  zona.dataset.exercici = exercici; // Guarda el número d'exercici perquè el CSS li doni el seu color
   return zona; // Torna la zona perquè la funció que la demana hi escrigui
 } // Final de la funció preparaResultats
 
@@ -19,6 +20,29 @@ function afegeixElement(pare, etiqueta, text, classe) { // Inici de la funció a
   pare.appendChild(element); // L'afegeix al final de l'element pare
   return element; // Torna l'element creat per poder-lo modificar després
 } // Final de la funció afegeixElement
+
+// Mostra un número que puja de zero fins al valor final
+function afegeixXifraAnimada(pare, valor) { // Inici de la funció afegeixXifraAnimada
+  const xifra = afegeixElement(pare, "p", "", "xifra-gran"); // Crea la caixa de la xifra
+  const visible = afegeixElement(xifra, "span", formataNumero(valor), ""); // Part que es veu i s'anima
+  visible.setAttribute("aria-hidden", "true"); // Evita que el lector de pantalla llegeixi cada canvi
+  afegeixElement(xifra, "span", formataNumero(valor), "nomes-lectors"); // Valor final per als lectors de pantalla
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { // Si l'usuari demana menys moviment...
+    return; // ...deixa el valor final sense animar
+  } // Final de la condició
+  const durada = 800; // Durada de l'animació en mil·lisegons
+  const inici = performance.now(); // Moment en què comença
+  // Dibuixa un pas de l'animació
+  function pas(ara) { // Inici de la funció pas
+    const progres = Math.min(Math.max((ara - inici) / durada, 0), 1); // Part feta, de 0 a 1
+    const suau = 1 - Math.pow(1 - progres, 3); // Va de pressa al principi i frena al final
+    visible.textContent = formataNumero(Math.round(valor * suau)); // Escriu el número d'aquest moment
+    if (progres < 1) { // Si encara no ha acabat...
+      requestAnimationFrame(pas); // ...demana el pas següent
+    } // Final de la condició
+  } // Final de la funció pas
+  requestAnimationFrame(pas); // Comença l'animació
+} // Final de la funció afegeixXifraAnimada
 
 // Comprova que hi hagi dades; si no n'hi ha, avisa l'usuari
 function hiHaDades(zona) { // Inici de la funció hiHaDades
@@ -44,20 +68,20 @@ function nomDistricte(codi, nom) { // Inici de la funció nomDistricte
 
 // EXERCICI 2.1 · Nombre total de registres
 function exercici01() { // Inici de la funció exercici01
-  const zona = preparaResultats(); // Buida la zona de resultats
+  const zona = preparaResultats(1); // Buida la zona de resultats
   if (!hiHaDades(zona)) { // Si no hi ha dades carregades...
     return; // ...surt de la funció
   } // Final de la condició
   const total = obj.length; // Cada posició de l'array és un registre, per tant la mida és el total
   const any = document.getElementById("any").textContent; // Llegeix l'any que mostra la pàgina
   afegeixElement(zona, "h3", "Registres d'accident de l'any " + any, "titol-resultat"); // Escriu el títol
-  afegeixElement(zona, "p", formataNumero(total), "xifra-gran"); // Escriu el total en gran
+  afegeixXifraAnimada(zona, total); // Escriu el total en gran, amb animació
   afegeixElement(zona, "p", "Cada registre és una causa atribuïda a un conductor: un accident amb dues causes hi surt dues vegades.", "nota"); // Aclareix què es compta
 } // Final de la funció exercici01
 
 // EXERCICI 2.2 · Dia de la setmana amb més accidents
 function exercici02() { // Inici de la funció exercici02
-  const zona = preparaResultats(); // Buida la zona de resultats
+  const zona = preparaResultats(2); // Buida la zona de resultats
   if (!hiHaDades(zona)) { // Si no hi ha dades carregades...
     return; // ...surt de la funció
   } // Final de la condició
@@ -98,7 +122,7 @@ function afegeixBarra(llista, nom, valor, valorMaxim, destacat) { // Inici de la
 
 // EXERCICI 2.3 · Accidents per districte en una llista HTML
 function exercici03() { // Inici de la funció exercici03
-  const zona = preparaResultats(); // Buida la zona de resultats
+  const zona = preparaResultats(3); // Buida la zona de resultats
   if (!hiHaDades(zona)) { // Si no hi ha dades carregades...
     return; // ...surt de la funció
   } // Final de la condició
@@ -133,6 +157,7 @@ function exercici04() { // Inici de la funció exercici04
     return; // ...i surt (creaFormulari ja mostra l'avís)
   } // Final de la condició
   const zona = document.getElementById("resultats"); // Busca la zona de resultats
+  zona.dataset.exercici = 4; // Guarda el número d'exercici perquè el CSS li doni el seu color
   const targeta = afegeixElement(zona, "div", "", "targeta-districte"); // Crea la targeta on sortirà el total
   // Compta i mostra els accidents del districte seleccionat
   function mostraTotal() { // Inici de la funció mostraTotal
@@ -146,7 +171,7 @@ function exercici04() { // Inici de la funció exercici04
     const nom = selector.options[selector.selectedIndex].textContent; // Llegeix el nom visible de l'opció triada
     targeta.replaceChildren(); // Esborra el resultat del districte anterior
     afegeixElement(targeta, "h3", nom, "titol-resultat"); // Escriu el nom del districte
-    afegeixElement(targeta, "p", formataNumero(total), "xifra-gran"); // Escriu el total
+    afegeixXifraAnimada(targeta, total); // Escriu el total amb animació
     afegeixElement(targeta, "p", percentatge.toFixed(1).replace(".", ",") + " % dels registres de la ciutat", "nota"); // Escriu el percentatge amb coma decimal
   } // Final de la funció mostraTotal
   selector.addEventListener("change", mostraTotal); // Cada cop que canvia el selector, recalcula
@@ -158,3 +183,13 @@ document.getElementById("exer01").addEventListener("click", exercici01); // Clic
 document.getElementById("exer02").addEventListener("click", exercici02); // Clic a l'exercici 2
 document.getElementById("exer03").addEventListener("click", exercici03); // Clic a l'exercici 3
 document.getElementById("exer04").addEventListener("click", exercici04); // Clic a l'exercici 4
+
+// Deixa enfonsat el botó de l'exercici que s'està mirant
+const enllacos = document.querySelectorAll(".llista-exercicis a"); // Els quatre botons del menú
+enllacos.forEach(function (enllac) { // Per a cada botó...
+  enllac.addEventListener("click", function () { // ...quan s'hi fa clic
+    enllacos.forEach(function (altre) { // Recorre tots els botons...
+      altre.setAttribute("aria-current", altre === enllac); // ...i marca només el que s'ha premut
+    }); // Final del recorregut
+  }); // Final de l'esdeveniment
+}); // Final del recorregut

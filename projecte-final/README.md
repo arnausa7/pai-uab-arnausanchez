@@ -40,5 +40,5 @@ projecte-final/
 
 - **Codi de partida de la part 2:** https://github.com/MarcEsteve/projecte-final-pai. No hem modificat `index.html`, `js/script.js` ni `css/style.css`.
 - **Fotografies:** [biblioteca d'imatges de la NASA](https://images.nasa.gov/), amb el crèdit a cada article.
-- **Tipografies:** Familjen Grotesk i Source Sans 3, amb llicència SIL Open Font License.
+- **Tipografies:** Familjen Grotesk, Source Sans 3 i Unbounded, amb llicència SIL Open Font License.
 - **IA generativa:** hem utilitzat Claude (Anthropic) per escriure el codi i els textos, muntar el lloc de WordPress.com i redactar la memòria.
