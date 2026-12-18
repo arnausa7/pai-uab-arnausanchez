@@ -1,0 +1,87 @@
+<!DOCTYPE html> <!-- Indica que el document és HTML5 -->
+<html lang="ca"> <!-- Inici del document, en català -->
+<head> <!-- Inici: capçalera tècnica del document -->
+  <meta charset="UTF-8"> <!-- Permet accents i caràcters especials -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la pàgina a l'amplada de cada pantalla -->
+  <meta name="description" content="Astronomia per mirar el cel des de la ciutat: planetes, contaminació lumínica i articles."> <!-- Resum de la pàgina per als cercadors -->
+  <title>Univers a prop</title> <!-- Títol que surt a la pestanya -->
+  <link rel="stylesheet" href="css/estils.css"> <!-- Connecta el full d'estils -->
+  <script src="js/menu.js" defer></script> <!-- Connecta el JavaScript; defer espera que l'HTML estigui carregat -->
+</head> <!-- Final: capçalera tècnica del document -->
+<body> <!-- Inici: cos visible de la pàgina -->
+  <a class="salta" href="#contingut">Salta al contingut</a> <!-- Enllaç per saltar el menú amb el teclat -->
+  <header class="capcalera"> <!-- Inici: capçalera del web «capcalera» -->
+    <div class="amplada capcalera-fila"> <!-- Inici: contenidor «amplada capcalera-fila» -->
+      <a class="marca" href="index.html">Univers a prop</a> <!-- Nom del web, que porta a l'inici -->
+      <button type="button" id="boto-menu" class="boto-menu" aria-expanded="false" aria-controls="menu">Menú</button> <!-- Botó que obre el menú al mòbil -->
+      <nav id="menu" class="menu" aria-label="Principal"> <!-- Inici: menú de navegació «menu» -->
+        <ul> <!-- Inici: llista -->
+          <li><a href="index.html" aria-current="page">Inici</a></li> <!-- Enllaç del menú (pàgina actual) -->
+          <li><a href="html/planetes.html">Sistema Solar</a></li> <!-- Enllaç del menú -->
+          <li><a href="html/cel-ciutat.html">El cel de la ciutat</a></li> <!-- Enllaç del menú -->
+          <li><a href="html/articles.html">Articles</a></li> <!-- Enllaç del menú -->
+          <li><a href="html/recursos.html">Preguntes i recursos</a></li> <!-- Enllaç del menú -->
+        </ul> <!-- Final: llista -->
+      </nav> <!-- Final: menú de navegació -->
+    </div> <!-- Final: contenidor -->
+  </header> <!-- Final: capçalera del web -->
+
+  <main id="contingut"> <!-- Inici: contingut principal «contingut» -->
+    <section class="portada"> <!-- Inici: secció «portada» -->
+      <img class="portada-foto" src="imatges/iberia.jpg" alt="La península Ibèrica de nit vista des de l'Estació Espacial Internacional." width="1920" height="1277"> <!-- Imatge amb text alternatiu -->
+      <div class="amplada portada-text"> <!-- Inici: contenidor «amplada portada-text» -->
+        <h1>El cel comença sobre la teva ciutat</h1> <!-- Títol principal de la pàgina -->
+        <p>Què hi ha allà dalt, què en pots veure des del balcó i per què la llum dels carrers n'amaga la major part.</p> <!-- Paràgraf de text -->
+        <a class="boto" href="html/cel-ciutat.html">Prova el simulador de cel</a> <!-- Enllaç destacat -->
+      </div> <!-- Final: contenidor -->
+    </section> <!-- Final: secció -->
+
+    <section class="amplada seccio dades"> <!-- Inici: secció «amplada seccio dades» -->
+      <div> <!-- Inici: contenidor -->
+        <h2>Més de la meitat dels europeus no pot veure la Via Làctia</h2> <!-- Títol de secció -->
+        <p>No és que sigui lluny o que faci falta un telescopi. És la llum artificial, que il·lumina l'aire i fa de cortina. Una ciutat intel·ligent la pot reduir i, de passada, gastar menys energia.</p> <!-- Paràgraf de text -->
+        <p><a href="html/cel-ciutat.html">Com funciona la contaminació lumínica</a></p> <!-- Paràgraf de text -->
+      </div> <!-- Final: contenidor -->
+      <p class="xifra"><strong>60 %</strong> dels europeus viuen on la Via Làctia queda amagada. <a href="https://doi.org/10.1126/sciadv.1600377">Falchi i altres, 2016</a></p> <!-- Dada destacada amb la font -->
+    </section> <!-- Final: secció -->
+
+    <section class="amplada seccio"> <!-- Inici: secció «amplada seccio» -->
+      <h2>Per començar a llegir</h2> <!-- Títol de secció -->
+      <ul class="graella"> <!-- Inici: llista «graella» -->
+        <li> <!-- Inici: element de la llista -->
+          <a class="targeta" href="html/articles.html#via-lactia-barcelona"> <!-- Enllaç que porta a l'article -->
+            <img src="imatges/mediterrani.jpg" alt="La costa mediterrània de nit vista des de l'espai, amb les ciutats il·luminades." width="640" height="420"> <!-- Imatge amb text alternatiu -->
+            <span class="categoria">Cel i ciutat</span> <!-- Categoria de l'article -->
+            <h3>Per què no veiem la Via Làctia des de Barcelona</h3> <!-- Títol petit -->
+            <p>La galàxia hi és cada nit. El que la tapa és la llum que els carrers envien cap amunt.</p> <!-- Paràgraf de text -->
+          </a> <!-- Final: enllaç -->
+        </li> <!-- Final: element de la llista -->
+        <li> <!-- Inici: element de la llista -->
+          <a class="targeta" href="html/articles.html#saturn-anells"> <!-- Enllaç que porta a l'article -->
+            <img src="imatges/saturn.jpg" alt="Saturn amb els anells vistos gairebé de costat." width="640" height="420"> <!-- Imatge amb text alternatiu -->
+            <span class="categoria">Sistema Solar</span> <!-- Categoria de l'article -->
+            <h3>Saturn i els seus anells de gel</h3> <!-- Títol petit -->
+            <p>Són amplíssims i molt prims, i es poden veure amb un telescopi petit des d'un balcó.</p> <!-- Paràgraf de text -->
+          </a> <!-- Final: enllaç -->
+        </li> <!-- Final: element de la llista -->
+        <li> <!-- Inici: element de la llista -->
+          <a class="targeta" href="html/articles.html#carina-webb"> <!-- Enllaç que porta a l'article -->
+            <img src="imatges/carina.jpg" alt="Núvols de gas i pols ataronjats sobre un fons blau ple d'estrelles a la nebulosa de Carina." width="640" height="420"> <!-- Imatge amb text alternatiu -->
+            <span class="categoria">Univers profund</span> <!-- Categoria de l'article -->
+            <h3>Carina: on neixen les estrelles</h3> <!-- Títol petit -->
+            <p>El telescopi James Webb va fotografiar en infraroig la vora d'una cavitat gegant de gas i pols.</p> <!-- Paràgraf de text -->
+          </a> <!-- Final: enllaç -->
+        </li> <!-- Final: element de la llista -->
+      </ul> <!-- Final: llista -->
+      <p><a href="html/articles.html">Tots els articles</a></p> <!-- Paràgraf de text -->
+    </section> <!-- Final: secció -->
+  </main> <!-- Final: contingut principal -->
+
+  <footer class="peu"> <!-- Inici: peu de pàgina «peu» -->
+    <div class="amplada"> <!-- Inici: contenidor «amplada» -->
+      <p>Univers a prop. Projecte final de Programació d'Aplicacions a Internet, UAB, 2026–2027.</p> <!-- Paràgraf de text -->
+      <p>Arnau Sanchez Garcia i Manex Pascual Velez. Fotografies de la NASA.</p> <!-- Paràgraf de text -->
+    </div> <!-- Final: contenidor -->
+  </footer> <!-- Final: peu de pàgina -->
+</body> <!-- Final: cos visible de la pàgina -->
+</html> <!-- Final: document HTML -->
